@@ -2,7 +2,7 @@
 
 ![TheatreTimeLogo](https://github-production-user-asset-6210df.s3.amazonaws.com/78858516/280596495-2b405997-7c99-4255-beb1-42b63389893f.png)
 
-Your one-stop app for movie cravings, news, and more! and yesss, you can watch them tooooo ;)
+Your one-stop app for movie cravings, binge-worthy series, entertainment news, and so much more. And yesss, you can watch them right here too ;)
 
 [![made-with-flutter](https://img.shields.io/badge/Made%20with-Flutter-1f425f.svg)](https://flutter.dev/) ![Release](https://img.shields.io/github/v/release/TheGuyDangerous/TheatreTime) ![Downloads](https://img.shields.io/github/downloads/TheGuyDangerous/TheatreTime/total)
 [![Build](https://github.com/TheGuyDangerous/TheatreTime/actions/workflows/dart.yml/badge.svg)](https://github.com/TheGuyDangerous/TheatreTime/actions/workflows/dart.yml)
