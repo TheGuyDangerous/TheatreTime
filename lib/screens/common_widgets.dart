@@ -12,8 +12,8 @@ import '../constants/api_constants.dart';
 
 class DrawerWidget extends StatefulWidget {
   const DrawerWidget({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<DrawerWidget> createState() => _DrawerWidgetState();
@@ -71,7 +71,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
   }
 }
 
-Widget scrollingMoviesAndTVShimmer(isDark) => Column(
+Widget scrollingMoviesAndTVShimmer(bool isDark) => Column(
       mainAxisSize: MainAxisSize.max,
       children: <Widget>[
         Expanded(
@@ -121,7 +121,7 @@ Widget scrollingMoviesAndTVShimmer(isDark) => Column(
       ],
     );
 
-Widget discoverMoviesAndTVShimmer(isDark) => Column(
+Widget discoverMoviesAndTVShimmer(bool isDark) => Column(
       mainAxisSize: MainAxisSize.max,
       children: <Widget>[
         Expanded(
@@ -157,7 +157,7 @@ Widget discoverMoviesAndTVShimmer(isDark) => Column(
       ],
     );
 
-Widget scrollingImageShimmer(isDark) => Shimmer.fromColors(
+Widget scrollingImageShimmer(bool isDark) => Shimmer.fromColors(
     baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
     highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
     direction: ShimmerDirection.ltr,
@@ -167,7 +167,7 @@ Widget scrollingImageShimmer(isDark) => Shimmer.fromColors(
           borderRadius: BorderRadius.circular(8.0), color: Colors.white),
     ));
 
-Widget discoverImageShimmer(isDark) => Shimmer.fromColors(
+Widget discoverImageShimmer(bool isDark) => Shimmer.fromColors(
       direction: ShimmerDirection.ltr,
       baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
       highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
@@ -177,7 +177,7 @@ Widget discoverImageShimmer(isDark) => Shimmer.fromColors(
       ),
     );
 
-Widget genreListGridShimmer(isDark) => Shimmer.fromColors(
+Widget genreListGridShimmer(bool isDark) => Shimmer.fromColors(
       direction: ShimmerDirection.ltr,
       baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
       highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
@@ -198,7 +198,7 @@ Widget genreListGridShimmer(isDark) => Shimmer.fromColors(
           }),
     );
 
-Widget horizontalLoadMoreShimmer(isDark) => Padding(
+Widget horizontalLoadMoreShimmer(bool isDark) => Padding(
       padding: const EdgeInsets.only(right: 8.0),
       child: Shimmer.fromColors(
         baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
@@ -245,7 +245,7 @@ Widget horizontalLoadMoreShimmer(isDark) => Padding(
       ),
     );
 
-Widget detailGenreShimmer(isDark) => Shimmer.fromColors(
+Widget detailGenreShimmer(bool isDark) => Shimmer.fromColors(
       baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
       highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
       direction: ShimmerDirection.ltr,
@@ -272,7 +272,7 @@ Widget detailGenreShimmer(isDark) => Shimmer.fromColors(
       ),
     );
 
-Widget detailCastShimmer(isDark) => Column(
+Widget detailCastShimmer(bool isDark) => Column(
       mainAxisSize: MainAxisSize.max,
       children: <Widget>[
         Expanded(
@@ -321,7 +321,7 @@ Widget detailCastShimmer(isDark) => Column(
       ],
     );
 
-Widget detailImageShimmer(isDark) => Shimmer.fromColors(
+Widget detailImageShimmer(bool isDark) => Shimmer.fromColors(
       baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
       highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
       direction: ShimmerDirection.ltr,
@@ -395,7 +395,7 @@ Widget detailImageShimmer(isDark) => Shimmer.fromColors(
       ),
     );
 
-Widget detailCastImageShimmer(isDark) => Shimmer.fromColors(
+Widget detailCastImageShimmer(bool isDark) => Shimmer.fromColors(
     baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
     highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
     direction: ShimmerDirection.ltr,
@@ -405,7 +405,7 @@ Widget detailCastImageShimmer(isDark) => Shimmer.fromColors(
           borderRadius: BorderRadius.circular(100.0), color: Colors.white),
     ));
 
-Widget detailImageImageSimmer(isDark) => Shimmer.fromColors(
+Widget detailImageImageSimmer(bool isDark) => Shimmer.fromColors(
     baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
     highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
     direction: ShimmerDirection.ltr,
@@ -414,7 +414,7 @@ Widget detailImageImageSimmer(isDark) => Shimmer.fromColors(
           borderRadius: BorderRadius.circular(8.0), color: Colors.white),
     ));
 
-Widget detailVideoShimmer(isDark) => SizedBox(
+Widget detailVideoShimmer(bool isDark) => SizedBox(
       width: double.infinity,
       child: Shimmer.fromColors(
         baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
@@ -462,7 +462,7 @@ Widget detailVideoShimmer(isDark) => SizedBox(
       ),
     );
 
-Widget socialMediaShimmer(isDark) => Container(
+Widget socialMediaShimmer(bool isDark) => Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color: isDark ? Colors.transparent : const Color(0xFFDFDEDE),
@@ -491,7 +491,7 @@ Widget socialMediaShimmer(isDark) => Container(
           }),
     );
 
-Widget detailInfoTableItemShimmer(isDark) => Shimmer.fromColors(
+Widget detailInfoTableItemShimmer(bool isDark) => Shimmer.fromColors(
       baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
       highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
       direction: ShimmerDirection.ltr,
@@ -502,7 +502,7 @@ Widget detailInfoTableItemShimmer(isDark) => Shimmer.fromColors(
       ),
     );
 
-Widget detailInfoTableShimmer(isDark) => DataTable(dataRowHeight: 40, columns: [
+Widget detailInfoTableShimmer(bool isDark) => DataTable(dataRowMinHeight: 40, dataRowMaxHeight: 40, columns: [
       // const DataColumn(
       //     label: Text(
       //   'Original Title',
@@ -562,8 +562,8 @@ Widget detailInfoTableShimmer(isDark) => DataTable(dataRowHeight: 40, columns: [
       ]),
     ]);
 
-Widget personDetailInfoTableShimmer(isDark) =>
-    DataTable(dataRowHeight: 40, columns: [
+Widget personDetailInfoTableShimmer(bool isDark) =>
+    DataTable(dataRowMinHeight: 40, dataRowMaxHeight: 40, columns: [
       DataColumn(label: detailInfoTableItemShimmer(isDark)),
       DataColumn(label: detailInfoTableItemShimmer(isDark)),
     ], rows: [
@@ -577,7 +577,7 @@ Widget personDetailInfoTableShimmer(isDark) =>
       ]),
     ]);
 
-Widget movieCastAndCrewTabShimmer(isDark) => Container(
+Widget movieCastAndCrewTabShimmer(bool isDark) => Container(
     color: isDark ? const Color(0xFF202124) : const Color(0xFFFFFFFF),
     child: ListView.builder(
         itemCount: 10,
@@ -649,7 +649,7 @@ Widget movieCastAndCrewTabShimmer(isDark) => Container(
         }));
 
 Widget detailsRecommendationsAndSimilarShimmer(
-        isDark, scrollController, isLoading) =>
+        bool isDark, ScrollController scrollController, bool isLoading) =>
     Column(
       children: [
         Expanded(
@@ -831,7 +831,7 @@ Widget watchProvidersTabData(
               }),
     );
 
-Widget watchProvidersShimmer(isDark) => Container(
+Widget watchProvidersShimmer(bool isDark) => Container(
       color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
       padding: const EdgeInsets.all(8.0),
       child: GridView.builder(
@@ -877,7 +877,7 @@ Widget watchProvidersShimmer(isDark) => Container(
           }),
     );
 
-Widget castAndCrewTabImageShimmer(isDark) => Shimmer.fromColors(
+Widget castAndCrewTabImageShimmer(bool isDark) => Shimmer.fromColors(
     baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
     highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
     direction: ShimmerDirection.ltr,
@@ -888,7 +888,7 @@ Widget castAndCrewTabImageShimmer(isDark) => Shimmer.fromColors(
           borderRadius: BorderRadius.circular(100.0), color: Colors.white),
     ));
 
-Widget recommendationAndSimilarTabImageShimmer(isDark) => Shimmer.fromColors(
+Widget recommendationAndSimilarTabImageShimmer(bool isDark) => Shimmer.fromColors(
     baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
     highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
     direction: ShimmerDirection.ltr,
@@ -899,7 +899,7 @@ Widget recommendationAndSimilarTabImageShimmer(isDark) => Shimmer.fromColors(
           borderRadius: BorderRadius.circular(10.0), color: Colors.white),
     ));
 
-Widget watchProvidersImageShimmer(isDark) => Shimmer.fromColors(
+Widget watchProvidersImageShimmer(bool isDark) => Shimmer.fromColors(
       baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
       highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
       direction: ShimmerDirection.ltr,
@@ -908,7 +908,7 @@ Widget watchProvidersImageShimmer(isDark) => Shimmer.fromColors(
       ),
     );
 
-Widget mainPageVerticalScrollShimmer(isDark, isLoading, scrollController) =>
+Widget mainPageVerticalScrollShimmer(bool isDark, bool isLoading, ScrollController scrollController) =>
     Container(
       color: isDark ? const Color(0xFF202124) : const Color(0xFFFFFFFF),
       child: Column(
@@ -1028,7 +1028,7 @@ Widget mainPageVerticalScrollShimmer(isDark, isLoading, scrollController) =>
       ),
     );
 
-Widget mainPageVerticalScrollImageShimmer(isDark) => Shimmer.fromColors(
+Widget mainPageVerticalScrollImageShimmer(bool isDark) => Shimmer.fromColors(
     baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
     highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
     direction: ShimmerDirection.ltr,
@@ -1039,7 +1039,7 @@ Widget mainPageVerticalScrollImageShimmer(isDark) => Shimmer.fromColors(
           borderRadius: BorderRadius.circular(10.0), color: Colors.white),
     ));
 
-Widget horizontalScrollingSeasonsList(isDark) => Column(
+Widget horizontalScrollingSeasonsList(bool isDark) => Column(
       mainAxisSize: MainAxisSize.max,
       children: <Widget>[
         Expanded(
@@ -1089,7 +1089,7 @@ Widget horizontalScrollingSeasonsList(isDark) => Column(
       ],
     );
 
-Widget detailVideoImageShimmer(isDark) => Shimmer.fromColors(
+Widget detailVideoImageShimmer(bool isDark) => Shimmer.fromColors(
     baseColor: isDark ? Colors.grey.shade800 : Colors.grey.shade300,
     highlightColor: isDark ? Colors.grey.shade700 : Colors.grey.shade100,
     direction: ShimmerDirection.ltr,
@@ -1098,7 +1098,7 @@ Widget detailVideoImageShimmer(isDark) => Shimmer.fromColors(
           borderRadius: BorderRadius.circular(8.0), color: Colors.white),
     ));
 
-Widget tvDetailsSeasonsTabShimmer(isDark) => Column(
+Widget tvDetailsSeasonsTabShimmer(bool isDark) => Column(
       children: [
         Expanded(
           child: ListView.builder(
@@ -1163,7 +1163,7 @@ Widget tvDetailsSeasonsTabShimmer(isDark) => Column(
       ],
     );
 
-Widget tvCastAndCrewTabShimmer(isDark) => Container(
+Widget tvCastAndCrewTabShimmer(bool isDark) => Container(
     color: isDark ? const Color(0xFF202124) : const Color(0xFFFFFFFF),
     child: ListView.builder(
         itemCount: 10,
@@ -1242,7 +1242,7 @@ Widget tvCastAndCrewTabShimmer(isDark) => Container(
           );
         }));
 
-Widget personMoviesAndTVShowShimmer(isDark) => Column(
+Widget personMoviesAndTVShowShimmer(bool isDark) => Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -1327,7 +1327,7 @@ Widget personMoviesAndTVShowShimmer(isDark) => Column(
       ],
     );
 
-Widget personImageShimmer(isDark) => Row(
+Widget personImageShimmer(bool isDark) => Row(
       children: [
         Expanded(
           child: Shimmer.fromColors(
@@ -1365,7 +1365,7 @@ Widget personImageShimmer(isDark) => Row(
       ],
     );
 
-Widget personAboutSimmer(isDark) => Column(
+Widget personAboutSimmer(bool isDark) => Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

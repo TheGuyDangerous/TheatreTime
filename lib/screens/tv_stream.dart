@@ -10,8 +10,7 @@ class TVStream extends StatefulWidget {
   final String streamUrl;
   final String tvSeriesName;
   const TVStream(
-      {Key? key, required this.streamUrl, required this.tvSeriesName})
-      : super(key: key);
+      {super.key, required this.streamUrl, required this.tvSeriesName});
 
   @override
   TVStreamState createState() => TVStreamState();

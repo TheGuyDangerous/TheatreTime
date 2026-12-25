@@ -21,10 +21,10 @@ class MovieDetailPage extends StatefulWidget {
   final String heroId;
 
   const MovieDetailPage({
-    Key? key,
+    super.key,
     required this.movie,
     required this.heroId,
-  }) : super(key: key);
+  });
   @override
   MovieDetailPageState createState() => MovieDetailPageState();
 }
@@ -103,9 +103,9 @@ class MovieDetailPageState extends State<MovieDetailPage>
                               end: FractionalOffset.topCenter,
                               colors: [
                                 const Color(0xFFECB718),
-                                const Color(0xFFECB718).withOpacity(0.3),
-                                const Color(0xFFECB718).withOpacity(0.2),
-                                const Color(0xFFECB718).withOpacity(0.1),
+                                const Color(0xFFECB718).withValues(alpha: 0.3),
+                                const Color(0xFFECB718).withValues(alpha: 0.2),
+                                const Color(0xFFECB718).withValues(alpha: 0.1),
                               ],
                               stops: const [
                                 0.0,

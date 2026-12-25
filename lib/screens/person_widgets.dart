@@ -25,11 +25,11 @@ import '../provider/imagequality_provider.dart';
 
 class PersonImagesDisplay extends StatefulWidget {
   const PersonImagesDisplay({
-    Key? key,
+    super.key,
     required this.api,
     required this.title,
     required this.personName,
-  }) : super(key: key);
+  });
 
   final String api;
   final String title;
@@ -180,11 +180,10 @@ class PersonMovieListWidget extends StatefulWidget {
   final bool? isPersonAdult;
   final bool? includeAdult;
   const PersonMovieListWidget(
-      {Key? key,
+      {super.key,
       required this.api,
       this.isPersonAdult,
-      required this.includeAdult})
-      : super(key: key);
+      required this.includeAdult});
 
   @override
   PersonMovieListWidgetState createState() => PersonMovieListWidgetState();
@@ -392,7 +391,7 @@ class PersonMovieListWidgetState extends State<PersonMovieListWidget>
                   );
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -410,10 +409,10 @@ class PersonMovieListWidgetState extends State<PersonMovieListWidget>
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -437,11 +436,10 @@ class PersonTVListWidget extends StatefulWidget {
   final bool? isPersonAdult;
   final bool? includeAdult;
   const PersonTVListWidget(
-      {Key? key,
+      {super.key,
       required this.api,
       this.isPersonAdult,
-      required this.includeAdult})
-      : super(key: key);
+      required this.includeAdult});
 
   @override
   PersonTVListWidgetState createState() => PersonTVListWidgetState();
@@ -652,7 +650,7 @@ class PersonTVListWidgetState extends State<PersonTVListWidget>
                   );
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -670,10 +668,10 @@ class PersonTVListWidgetState extends State<PersonTVListWidget>
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -695,9 +693,9 @@ class PersonTVListWidgetState extends State<PersonTVListWidget>
 class PersonAboutWidget extends StatefulWidget {
   final String api;
   const PersonAboutWidget({
-    Key? key,
+    super.key,
     required this.api,
-  }) : super(key: key);
+  });
 
   @override
   State<PersonAboutWidget> createState() => _PersonAboutWidgetState();
@@ -768,9 +766,9 @@ class _PersonAboutWidgetState extends State<PersonAboutWidget>
 class PersonSocialLinks extends StatefulWidget {
   final String? api;
   const PersonSocialLinks({
-    Key? key,
+    super.key,
     this.api,
-  }) : super(key: key);
+  });
 
   @override
   PersonSocialLinksState createState() => PersonSocialLinksState();
@@ -887,7 +885,7 @@ class PersonSocialLinksState extends State<PersonSocialLinks> {
 }
 
 class PersonDataTable extends StatefulWidget {
-  const PersonDataTable({required this.api, Key? key}) : super(key: key);
+  const PersonDataTable({required this.api, super.key});
   final String api;
 
   @override
@@ -916,7 +914,7 @@ class _PersonDataTableState extends State<PersonDataTable> {
           scrollDirection: Axis.horizontal,
           child: personDetails == null
               ? personDetailInfoTableShimmer(isDark)
-              : DataTable(dataRowHeight: 40, columns: [
+              : DataTable(dataRowMinHeight: 40, dataRowMaxHeight: 40, columns: [
                   const DataColumn(
                       label: Text(
                     'Age',

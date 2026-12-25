@@ -22,8 +22,7 @@ class TVVideoLoader extends StatefulWidget {
       required this.videoTitle,
       required this.isDark,
       this.scraper,
-      Key? key})
-      : super(key: key);
+      super.key});
   final String imdbID;
   final int seasonNumber;
   final int episodeNumber;

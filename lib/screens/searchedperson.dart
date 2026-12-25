@@ -18,10 +18,10 @@ class SearchedPersonDetailPage extends StatefulWidget {
   final String heroId;
 
   const SearchedPersonDetailPage({
-    Key? key,
+    super.key,
     this.person,
     required this.heroId,
-  }) : super(key: key);
+  });
   @override
   SearchedPersonDetailPageState createState() =>
       SearchedPersonDetailPageState();
@@ -91,9 +91,9 @@ class SearchedPersonDetailPageState extends State<SearchedPersonDetailPage>
                               end: FractionalOffset.topCenter,
                               colors: [
                                 const Color(0xFFECB718),
-                                const Color(0xFFECB718).withOpacity(0.3),
-                                const Color(0xFFECB718).withOpacity(0.2),
-                                const Color(0xFFECB718).withOpacity(0.1),
+                                const Color(0xFFECB718).withValues(alpha: 0.3),
+                                const Color(0xFFECB718).withValues(alpha: 0.2),
+                                const Color(0xFFECB718).withValues(alpha: 0.1),
                               ],
                               stops: const [
                                 0.0,

@@ -18,10 +18,10 @@ class CastDetailPage extends StatefulWidget {
   final String heroId;
 
   const CastDetailPage({
-    Key? key,
+    super.key,
     this.cast,
     required this.heroId,
-  }) : super(key: key);
+  });
   @override
   CastDetailPageState createState() => CastDetailPageState();
 }
@@ -90,9 +90,9 @@ class CastDetailPageState extends State<CastDetailPage>
                               end: FractionalOffset.topCenter,
                               colors: [
                                 const Color(0xFFECB718),
-                                const Color(0xFFECB718).withOpacity(0.3),
-                                const Color(0xFFECB718).withOpacity(0.2),
-                                const Color(0xFFECB718).withOpacity(0.1),
+                                const Color(0xFFECB718).withValues(alpha: 0.3),
+                                const Color(0xFFECB718).withValues(alpha: 0.2),
+                                const Color(0xFFECB718).withValues(alpha: 0.1),
                               ],
                               stops: const [
                                 0.0,

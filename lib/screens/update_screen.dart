@@ -15,7 +15,7 @@ import 'package:provider/provider.dart';
 import '../provider/darktheme_provider.dart';
 
 class UpdateScreen extends StatefulWidget {
-  const UpdateScreen({Key? key}) : super(key: key);
+  const UpdateScreen({super.key});
 
   @override
   State<UpdateScreen> createState() => _UpdateScreenState();
@@ -154,14 +154,13 @@ class ListItem extends StatefulWidget {
   String appVersion;
 
   ListItem(
-      {Key? key,
+      {super.key,
       required this.url,
       required this.onDownloadPlayPausedPressed,
       required this.onOpen,
       required this.appVersion,
       required this.onDelete,
-      this.downloadTask})
-      : super(key: key);
+      this.downloadTask});
 
   @override
   State<ListItem> createState() => _ListItemState();

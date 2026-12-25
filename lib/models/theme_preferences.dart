@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ThemeModePreferences {
   static const THEME_MODE_STATUS = "themeStatus";
 
-  setThemeMode(bool value) async {
+  Future<void> setThemeMode(bool value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setBool(THEME_MODE_STATUS, value);
   }

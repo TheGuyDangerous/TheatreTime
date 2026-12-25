@@ -9,8 +9,8 @@ import '../utils/html_scraper.dart';
 
 class NewsPage extends StatefulWidget {
   const NewsPage({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<NewsPage> createState() => _NewsPageState();
@@ -153,10 +153,10 @@ class _NewsPageState extends State<NewsPage>
 
 class NewsView extends StatefulWidget {
   const NewsView({
-    Key? key,
+    super.key,
     required this.newsType,
     this.scraper,
-  }) : super(key: key);
+  });
   final String newsType;
 
   /// Scraper used to load the IMDb news page. Defaults to one for imdb.com;

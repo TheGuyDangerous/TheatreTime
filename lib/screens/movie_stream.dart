@@ -10,8 +10,7 @@ class MovieStream extends StatefulWidget {
   final String streamUrl;
   final String movieName;
   const MovieStream(
-      {Key? key, required this.streamUrl, required this.movieName})
-      : super(key: key);
+      {super.key, required this.streamUrl, required this.movieName});
 
   @override
   MovieStreamState createState() => MovieStreamState();

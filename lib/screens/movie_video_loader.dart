@@ -20,8 +20,7 @@ class MovieVideoLoader extends StatefulWidget {
       required this.videoTitle,
       required this.isDark,
       this.scraper,
-      Key? key})
-      : super(key: key);
+      super.key});
   final String imdbID;
   final String videoTitle;
   final bool isDark;

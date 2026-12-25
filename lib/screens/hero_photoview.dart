@@ -17,8 +17,7 @@ class HeroPhotoView extends StatefulWidget {
       required this.currentIndex,
       required this.name,
       required this.heroId,
-      Key? key})
-      : super(key: key);
+      super.key});
   final ImageProvider imageProvider;
   final String heroId;
   final int currentIndex;
@@ -168,10 +167,10 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
                         widget.heroId, '${widget.currentIndex + 1}', isDark);
                   },
                   style: ButtonStyle(
-                      minimumSize: MaterialStateProperty.all(
+                      minimumSize: WidgetStateProperty.all(
                           const Size(double.infinity, 50)),
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0xFFECB718))),
+                          WidgetStateProperty.all(const Color(0xFFECB718))),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: const [

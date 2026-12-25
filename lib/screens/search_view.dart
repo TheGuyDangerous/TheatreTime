@@ -194,7 +194,7 @@ class Search extends SearchDelegate<String> {
     );
   }
 
-  Widget searchSuggestionVerticalScrollShimmer(isDark) => Container(
+  Widget searchSuggestionVerticalScrollShimmer(bool isDark) => Container(
       color: isDark ? Colors.black : Colors.white,
       child: Column(
         children: [
@@ -290,7 +290,7 @@ class Search extends SearchDelegate<String> {
         ],
       ));
 
-  Widget searchedPersonShimmer(isDark) => Container(
+  Widget searchedPersonShimmer(bool isDark) => Container(
       color: isDark ? Colors.black : Colors.white,
       child: ListView.builder(
           physics: const BouncingScrollPhysics(),

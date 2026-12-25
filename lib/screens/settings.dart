@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class Settings extends StatefulWidget {
-  const Settings({Key? key}) : super(key: key);
+  const Settings({super.key});
 
   @override
   State<Settings> createState() => _SettingsState();
@@ -43,7 +43,7 @@ class _SettingsState extends State<Settings> {
         child: Column(
           children: [
             SwitchListTile(
-              activeColor: const Color(0xFFECB718),
+              activeThumbColor: const Color(0xFFECB718),
               value: adultChange.isAdult,
               secondary: const Icon(
                 Icons.explicit,
@@ -57,7 +57,7 @@ class _SettingsState extends State<Settings> {
               },
             ),
             SwitchListTile(
-              activeColor: const Color(0xFFECB718),
+              activeThumbColor: const Color(0xFFECB718),
               value: themeChange.darktheme,
               secondary: const Icon(
                 Icons.dark_mode,

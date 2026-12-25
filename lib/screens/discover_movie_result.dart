@@ -19,8 +19,7 @@ class DiscoverMovieResult extends StatefulWidget {
       {required this.api,
       required this.includeAdult,
       required this.page,
-      Key? key})
-      : super(key: key);
+      super.key});
   final String api;
   final bool? includeAdult;
   final int page;
@@ -295,7 +294,7 @@ class _DiscoverMovieResultState extends State<DiscoverMovieResult> {
                           )));
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Container(
       color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
       child: Center(
@@ -312,9 +311,9 @@ class _DiscoverMovieResultState extends State<DiscoverMovieResult> {
           TextButton(
               style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(const Color(0x0DF57C00)),
-                  maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      WidgetStateProperty.all(const Color(0x0DF57C00)),
+                  maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5.0),
                           side: const BorderSide(color: Color(0xFFECB718))))),

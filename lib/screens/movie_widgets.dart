@@ -42,8 +42,8 @@ import 'movie_stream.dart';
 
 class MainMoviesDisplay extends StatefulWidget {
   const MainMoviesDisplay({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<MainMoviesDisplay> createState() => _MainMoviesDisplayState();
@@ -108,8 +108,7 @@ class _MainMoviesDisplayState extends State<MainMoviesDisplay> {
 }
 
 class DiscoverMovies extends StatefulWidget {
-  const DiscoverMovies({Key? key, required this.includeAdult})
-      : super(key: key);
+  const DiscoverMovies({super.key, required this.includeAdult});
   final bool includeAdult;
   @override
   DiscoverMoviesState createState() => DiscoverMoviesState();
@@ -251,9 +250,9 @@ class DiscoverMoviesState extends State<DiscoverMovies>
           TextButton(
               style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(const Color(0x0DF57C00)),
-                  maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      WidgetStateProperty.all(const Color(0x0DF57C00)),
+                  maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5.0),
                           side: const BorderSide(color: Color(0xFFECB718))))),
@@ -281,13 +280,13 @@ class ScrollingMovies extends StatefulWidget {
   final bool? includeAdult;
 
   const ScrollingMovies({
-    Key? key,
+    super.key,
     required this.api,
     required this.title,
     this.discoverType,
     required this.isTrending,
     required this.includeAdult,
-  }) : super(key: key);
+  });
   @override
   ScrollingMoviesState createState() => ScrollingMoviesState();
 }
@@ -407,10 +406,10 @@ class ScrollingMoviesState extends State<ScrollingMovies>
                   },
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x26F57C00)),
+                          WidgetStateProperty.all(const Color(0x26F57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(20.0),
                               side:
@@ -574,9 +573,9 @@ class ScrollingMoviesState extends State<ScrollingMovies>
           TextButton(
               style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(const Color(0x0DF57C00)),
-                  maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      WidgetStateProperty.all(const Color(0x0DF57C00)),
+                  maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5.0),
                           side: const BorderSide(color: Color(0xFFECB718))))),
@@ -600,11 +599,11 @@ class ScrollingMoviesState extends State<ScrollingMovies>
 class ScrollingArtists extends StatefulWidget {
   final String? api, title, tapButtonText;
   const ScrollingArtists({
-    Key? key,
+    super.key,
     this.api,
     this.title,
     this.tapButtonText,
-  }) : super(key: key);
+  });
   @override
   ScrollingArtistsState createState() => ScrollingArtistsState();
 }
@@ -771,9 +770,9 @@ class ScrollingArtistsState extends State<ScrollingArtists> {
 class MovieSocialLinks extends StatefulWidget {
   final String? api;
   const MovieSocialLinks({
-    Key? key,
+    super.key,
     this.api,
-  }) : super(key: key);
+  });
 
   @override
   MovieSocialLinksState createState() => MovieSocialLinksState();
@@ -891,9 +890,9 @@ class MovieSocialLinksState extends State<MovieSocialLinks> {
 class BelongsToCollectionWidget extends StatefulWidget {
   final String? api;
   const BelongsToCollectionWidget({
-    Key? key,
+    super.key,
     this.api,
-  }) : super(key: key);
+  });
 
   @override
   BelongsToCollectionWidgetState createState() =>
@@ -979,12 +978,12 @@ class BelongsToCollectionWidgetState extends State<BelongsToCollectionWidget> {
                                     child: TextButton(
                                       style: ButtonStyle(
                                           backgroundColor:
-                                              MaterialStateProperty.all(
+                                              WidgetStateProperty.all(
                                                   const Color(0x26F57C00)),
                                           maximumSize:
-                                              MaterialStateProperty.all(
+                                              WidgetStateProperty.all(
                                                   const Size(200, 40)),
-                                          shape: MaterialStateProperty.all<
+                                          shape: WidgetStateProperty.all<
                                                   RoundedRectangleBorder>(
                                               RoundedRectangleBorder(
                                                   borderRadius:
@@ -1020,7 +1019,7 @@ class BelongsToCollectionWidgetState extends State<BelongsToCollectionWidget> {
 
 class CollectionOverviewWidget extends StatefulWidget {
   final String? api;
-  const CollectionOverviewWidget({Key? key, this.api}) : super(key: key);
+  const CollectionOverviewWidget({super.key, this.api});
 
   @override
   CollectionOverviewWidgetState createState() =>
@@ -1082,7 +1081,7 @@ class CollectionOverviewWidgetState extends State<CollectionOverviewWidget> {
     );
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -1100,10 +1099,10 @@ class CollectionOverviewWidgetState extends State<CollectionOverviewWidget> {
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -1125,7 +1124,7 @@ class CollectionOverviewWidgetState extends State<CollectionOverviewWidget> {
 class PartsList extends StatefulWidget {
   final String? api;
   final String? title;
-  const PartsList({Key? key, this.api, this.title}) : super(key: key);
+  const PartsList({super.key, this.api, this.title});
 
   @override
   PartsListState createState() => PartsListState();
@@ -1353,7 +1352,7 @@ class PartsListState extends State<PartsList> {
     );
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -1371,10 +1370,10 @@ class PartsListState extends State<PartsList> {
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -1395,11 +1394,11 @@ class PartsListState extends State<PartsList> {
 
 class SocialIconWidget extends StatelessWidget {
   const SocialIconWidget({
-    Key? key,
+    super.key,
     this.url,
     this.icon,
     this.isNull,
-  }) : super(key: key);
+  });
 
   final String? url;
   final Widget? icon;
@@ -1432,8 +1431,7 @@ class SocialIconWidget extends StatelessWidget {
 
 class MovieImagesDisplay extends StatefulWidget {
   final String? api, title, name;
-  const MovieImagesDisplay({Key? key, this.api, this.name, this.title})
-      : super(key: key);
+  const MovieImagesDisplay({super.key, this.api, this.name, this.title});
 
   @override
   MovieImagesState createState() => MovieImagesState();
@@ -1767,7 +1765,7 @@ class MovieImagesState extends State<MovieImagesDisplay> {
 
 class MovieVideosDisplay extends StatefulWidget {
   final String? api, title;
-  const MovieVideosDisplay({Key? key, this.api, this.title}) : super(key: key);
+  const MovieVideosDisplay({super.key, this.api, this.title});
 
   @override
   MovieVideosState createState() => MovieVideosState();
@@ -1948,13 +1946,13 @@ class MovieVideosState extends State<MovieVideosDisplay> {
 
 class WatchNowButton extends StatefulWidget {
   const WatchNowButton({
-    Key? key,
+    super.key,
     required this.movieId,
     this.movieName,
     this.movieImdbId,
     this.api,
     required this.adult,
-  }) : super(key: key);
+  });
   final String? movieName;
   final int movieId;
   final int? movieImdbId;
@@ -1981,9 +1979,9 @@ class WatchNowButtonState extends State<WatchNowButton> {
     return Container(
       child: TextButton(
         style: ButtonStyle(
-            maximumSize: MaterialStateProperty.all(Size(buttonWidth!, 50)),
+            maximumSize: WidgetStateProperty.all(Size(buttonWidth!, 50)),
             backgroundColor:
-                MaterialStateProperty.all(const Color(0xFFECB718))),
+                WidgetStateProperty.all(const Color(0xFFECB718))),
         onPressed: () async {
           mixpanel.track('Most viewed movie pages', properties: {
             'Movie name': widget.movieName,
@@ -2035,7 +2033,7 @@ class WatchNowButtonState extends State<WatchNowButton> {
 
 class GenreDisplay extends StatefulWidget {
   final String? api;
-  const GenreDisplay({Key? key, this.api}) : super(key: key);
+  const GenreDisplay({super.key, this.api});
 
   @override
   GenreDisplayState createState() => GenreDisplayState();
@@ -2115,7 +2113,7 @@ class GenreDisplayState extends State<GenreDisplay>
 
 class MovieInfoTable extends StatefulWidget {
   final String? api;
-  const MovieInfoTable({Key? key, this.api}) : super(key: key);
+  const MovieInfoTable({super.key, this.api});
 
   @override
   MovieInfoTableState createState() => MovieInfoTableState();
@@ -2151,7 +2149,7 @@ class MovieInfoTableState extends State<MovieInfoTable> {
               scrollDirection: Axis.horizontal,
               child: movieDetails == null
                   ? detailInfoTableShimmer(isDark)
-                  : DataTable(dataRowHeight: 40, columns: [
+                  : DataTable(dataRowMinHeight: 40, dataRowMaxHeight: 40, columns: [
                       const DataColumn(
                           label: Text(
                         'Original Title',
@@ -2322,7 +2320,7 @@ class MovieInfoTableState extends State<MovieInfoTable> {
 
 class CastTab extends StatefulWidget {
   final String? api;
-  const CastTab({Key? key, this.api}) : super(key: key);
+  const CastTab({super.key, this.api});
 
   @override
   CastTabState createState() => CastTabState();
@@ -2510,7 +2508,7 @@ class CastTabState extends State<CastTab>
                         }));
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -2528,10 +2526,10 @@ class CastTabState extends State<CastTab>
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -2555,7 +2553,7 @@ class CastTabState extends State<CastTab>
 
 class CrewTab extends StatefulWidget {
   final String? api;
-  const CrewTab({Key? key, this.api}) : super(key: key);
+  const CrewTab({super.key, this.api});
 
   @override
   CrewTabState createState() => CrewTabState();
@@ -2744,7 +2742,7 @@ class CrewTabState extends State<CrewTab>
                         }));
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -2762,10 +2760,10 @@ class CrewTabState extends State<CrewTab>
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -2792,11 +2790,10 @@ class MovieRecommendationsTab extends StatefulWidget {
   final int movieId;
   final bool? includeAdult;
   const MovieRecommendationsTab(
-      {Key? key,
+      {super.key,
       required this.api,
       required this.movieId,
-      required this.includeAdult})
-      : super(key: key);
+      required this.includeAdult});
 
   @override
   MovieRecommendationsTabState createState() => MovieRecommendationsTabState();
@@ -3053,7 +3050,7 @@ class MovieRecommendationsTabState extends State<MovieRecommendationsTab>
                     ));
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -3071,10 +3068,10 @@ class MovieRecommendationsTabState extends State<MovieRecommendationsTab>
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -3101,11 +3098,10 @@ class SimilarMoviesTab extends StatefulWidget {
   final int movieId;
   final bool? includeAdult;
   const SimilarMoviesTab(
-      {Key? key,
+      {super.key,
       required this.api,
       required this.movieId,
-      required this.includeAdult})
-      : super(key: key);
+      required this.includeAdult});
 
   @override
   SimilarMoviesTabState createState() => SimilarMoviesTabState();
@@ -3362,7 +3358,7 @@ class SimilarMoviesTabState extends State<SimilarMoviesTab>
                     ));
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -3380,10 +3376,10 @@ class SimilarMoviesTabState extends State<SimilarMoviesTab>
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -3410,11 +3406,10 @@ class ParticularGenreMovies extends StatefulWidget {
   final int genreId;
   final bool? includeAdult;
   const ParticularGenreMovies(
-      {Key? key,
+      {super.key,
       required this.api,
       required this.genreId,
-      required this.includeAdult})
-      : super(key: key);
+      required this.includeAdult});
   @override
   ParticularGenreMoviesState createState() => ParticularGenreMoviesState();
 }
@@ -3686,7 +3681,7 @@ class ParticularGenreMoviesState extends State<ParticularGenreMovies> {
                     ));
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Container(
       color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
       child: Center(
@@ -3703,9 +3698,9 @@ class ParticularGenreMoviesState extends State<ParticularGenreMovies> {
           TextButton(
               style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(const Color(0x0DF57C00)),
-                  maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      WidgetStateProperty.all(const Color(0x0DF57C00)),
+                  maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5.0),
                           side: const BorderSide(color: Color(0xFFECB718))))),
@@ -3728,11 +3723,11 @@ class ParticularStreamingServiceMovies extends StatefulWidget {
   final int providerID;
   final bool? includeAdult;
   const ParticularStreamingServiceMovies({
-    Key? key,
+    super.key,
     required this.api,
     required this.providerID,
     required this.includeAdult,
-  }) : super(key: key);
+  });
   @override
   ParticularStreamingServiceMoviesState createState() =>
       ParticularStreamingServiceMoviesState();
@@ -4008,7 +4003,7 @@ class ParticularStreamingServiceMoviesState
                     ));
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Container(
       color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
       child: Center(
@@ -4025,9 +4020,9 @@ class ParticularStreamingServiceMoviesState
           TextButton(
               style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(const Color(0x0DF57C00)),
-                  maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      WidgetStateProperty.all(const Color(0x0DF57C00)),
+                  maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5.0),
                           side: const BorderSide(color: Color(0xFFECB718))))),
@@ -4050,11 +4045,11 @@ class StreamingServicesWidget extends StatelessWidget {
   final String title;
   final int providerID;
   const StreamingServicesWidget({
-    Key? key,
+    super.key,
     required this.imagePath,
     required this.title,
     required this.providerID,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -4099,9 +4094,9 @@ class StreamingServicesWidget extends StatelessWidget {
 class GenreListGrid extends StatefulWidget {
   final String api;
   const GenreListGrid({
-    Key? key,
+    super.key,
     required this.api,
-  }) : super(key: key);
+  });
 
   @override
   GenreListGridState createState() => GenreListGridState();
@@ -4221,10 +4216,10 @@ class GenreListGridState extends State<GenreListGrid>
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -4251,9 +4246,9 @@ class GenreListGridState extends State<GenreListGrid>
 class TopButton extends StatefulWidget {
   final String buttonText;
   const TopButton({
-    Key? key,
+    super.key,
     required this.buttonText,
-  }) : super(key: key);
+  });
 
   @override
   TopButtonState createState() => TopButtonState();
@@ -4266,9 +4261,9 @@ class TopButtonState extends State<TopButton> {
       padding: const EdgeInsets.all(10.0),
       child: TextButton(
         style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all(const Color(0x26F57C00)),
-            maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-            shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+            backgroundColor: WidgetStateProperty.all(const Color(0x26F57C00)),
+            maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                 RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5.0),
                     side: const BorderSide(color: Color(0xFFECB718))))),
@@ -4288,10 +4283,10 @@ class WatchProvidersButton extends StatefulWidget {
   final Function()? onTap;
   final String api;
   const WatchProvidersButton({
-    Key? key,
+    super.key,
     this.onTap,
     required this.api,
-  }) : super(key: key);
+  });
 
   @override
   State<WatchProvidersButton> createState() => _WatchProvidersButtonState();
@@ -4315,9 +4310,9 @@ class _WatchProvidersButtonState extends State<WatchProvidersButton> {
       padding: const EdgeInsets.all(10.0),
       child: TextButton(
         style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all(const Color(0x26F57C00)),
-            maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-            shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+            backgroundColor: WidgetStateProperty.all(const Color(0x26F57C00)),
+            maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                 RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5.0),
                     side: const BorderSide(color: Color(0xFFECB718))))),
@@ -4336,9 +4331,9 @@ class _WatchProvidersButtonState extends State<WatchProvidersButton> {
 class WatchProvidersDetails extends StatefulWidget {
   final String api;
   const WatchProvidersDetails({
-    Key? key,
+    super.key,
     required this.api,
-  }) : super(key: key);
+  });
 
   @override
   State<WatchProvidersDetails> createState() => _WatchProvidersDetailsState();
@@ -4514,7 +4509,7 @@ class _WatchProvidersDetailsState extends State<WatchProvidersDetails>
           );
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Center(
       child: Container(
           width: double.infinity,
@@ -4532,10 +4527,10 @@ class _WatchProvidersDetailsState extends State<WatchProvidersDetails>
               TextButton(
                   style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0x0DF57C00)),
+                          WidgetStateProperty.all(const Color(0x0DF57C00)),
                       maximumSize:
-                          MaterialStateProperty.all(const Size(200, 60)),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          WidgetStateProperty.all(const Size(200, 60)),
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                           RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(5.0),
                               side:
@@ -4555,7 +4550,7 @@ class _WatchProvidersDetailsState extends State<WatchProvidersDetails>
 }
 
 class MoviesFromWatchProviders extends StatefulWidget {
-  const MoviesFromWatchProviders({Key? key}) : super(key: key);
+  const MoviesFromWatchProviders({super.key});
 
   @override
   MoviesFromWatchProvidersState createState() =>
@@ -4652,9 +4647,9 @@ class MoviesFromWatchProvidersState extends State<MoviesFromWatchProviders> {
 class CollectionMovies extends StatefulWidget {
   final String? api;
   const CollectionMovies({
-    Key? key,
+    super.key,
     this.api,
-  }) : super(key: key);
+  });
   @override
   CollectionMoviesState createState() => CollectionMoviesState();
 }

@@ -51,8 +51,7 @@ class TheatreTime extends StatefulWidget {
       required this.adult,
       required this.home,
       required this.image,
-      Key? key})
-      : super(key: key);
+      super.key});
   final DarkthemeProvider theme;
   final MixpanelProvider mixpanel;
   final AdultmodeProvider adult;
@@ -142,8 +141,8 @@ class _TheatreTimeState extends State<TheatreTime> {
 
 class TheatreHomePage extends StatefulWidget {
   const TheatreHomePage({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<TheatreHomePage> createState() => _TheatreHomePageState();
@@ -219,7 +218,7 @@ class _TheatreHomePageState extends State<TheatreHomePage>
             boxShadow: [
               BoxShadow(
                 blurRadius: 20,
-                color: Colors.black.withOpacity(.1),
+                color: Colors.black.withValues(alpha: .1),
               )
             ],
           ),
@@ -232,7 +231,7 @@ class _TheatreHomePageState extends State<TheatreHomePage>
                 hoverColor: Colors.grey[100]!,
                 gap: 8,
                 activeColor: isDark
-                    ? const Color(0xFFF7F7F7).withOpacity(0.5)
+                    ? const Color(0xFFF7F7F7).withValues(alpha: 0.5)
                     : const Color(0xFF202124),
                 iconSize: 24,
                 padding:

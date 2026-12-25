@@ -461,8 +461,7 @@ import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class Player extends StatefulWidget {
-  const Player({required this.videoUrl, required this.videoTitle, Key? key})
-      : super(key: key);
+  const Player({required this.videoUrl, required this.videoTitle, super.key});
   final List<VideoQalityUrls> videoUrl;
   final String videoTitle;
   // final List<QualitiesList> qualitiesList;
