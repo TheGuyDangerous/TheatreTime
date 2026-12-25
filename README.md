@@ -1,3 +1,5 @@
+<div align="center">
+
 # TheatreTime
 
 ![TheatreTimeLogo](https://github-production-user-asset-6210df.s3.amazonaws.com/78858516/280596495-2b405997-7c99-4255-beb1-42b63389893f.png)
@@ -11,15 +13,19 @@ Your one-stop app for movie cravings, binge-worthy series, entertainment news, a
 
 [![GitHub stars](https://img.shields.io/github/stars/TheGuyDangerous/TheatreTime.svg?style=social&label=Star)](https://github.com//TheGuyDangerous/TheatreTime) ![GitHub forks](https://img.shields.io/github/forks/TheGuyDangerous/TheatreTime.svg?style=social&label=Forks) ![GitHub followers](https://img.shields.io/github/followers/TheGuyDangerous.svg?style=social&label=Follow)
 
-
+</div>
 
 ## Download
+
+<div align="center">
 
 [<img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white"
      alt="Download from GitHub"
      height="60">](https://github.com/TheGuyDangerous/TheatreTime/releases)
-     
- ---
+
+</div>
+
+---
  ## Features
 
 - A Fully functional stand-alone movie streaming app.
