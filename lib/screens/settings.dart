@@ -36,7 +36,9 @@ class _SettingsState extends State<Settings> {
           },
         ),
       ),
-      body: Container(
+      // A Material (not a coloured Container) so the list tiles can paint
+      // their ink splashes; Flutter asserts on the Container in debug mode.
+      body: Material(
         color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
         child: Column(
           children: [

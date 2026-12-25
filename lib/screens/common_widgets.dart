@@ -29,7 +29,9 @@ class _DrawerWidgetState extends State<DrawerWidget> {
   Widget build(BuildContext context) {
     final isDark = Provider.of<DarkthemeProvider>(context).darktheme;
     return Drawer(
-      child: Container(
+      // A Material (not a coloured Container) so the list tile can paint its
+      // ink splash; Flutter asserts on the Container in debug mode.
+      child: Material(
         color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -63,12 +63,12 @@ class TheatreTime extends StatefulWidget {
   State<TheatreTime> createState() => _TheatreTimeState();
 }
 
-class _TheatreTimeState extends State<TheatreTime>
-    with ChangeNotifier, WidgetsBindingObserver {
+class _TheatreTimeState extends State<TheatreTime> {
   bool? isFirstLaunch;
 
   void firstTimeCheck() async {
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     setState(() {
       if (prefs.getBool('isFirstRun') == null) {
         isFirstLaunch = true;
