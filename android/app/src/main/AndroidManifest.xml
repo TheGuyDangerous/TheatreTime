@@ -1,5 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.sannidhya.theatretime">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- TMDB, the news pages and the stream embeds all need the network. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
    <application
         android:label="theatretime"
         android:name="${applicationName}"
