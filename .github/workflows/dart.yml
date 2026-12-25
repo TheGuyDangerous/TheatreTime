@@ -1,43 +1,178 @@
 name: Flutter CI
 
-# This workflow is triggered on pushes to the repository.
 on:
+  pull_request:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FLUTTER_VERSION: '3.44.8'
+  JAVA_VERSION: '17'
 
 jobs:
-  build:
+  actionlint:
+    name: actionlint
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
-      - name: Setup Java environment
-        uses: actions/setup-java@v2
+      - name: Lint workflow files
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
+          ./actionlint -color
+
+  analyze-test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
         with:
-          java-version: '12.x'
-          distribution: 'adopt'
-          architecture: 'x64'
-          check-latest: false
-          server-id: github
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
 
+      - name: Get dependencies
+        run: flutter pub get --enforce-lockfile
 
-      - name: Setup Flutter environment
-        uses: subosito/flutter-action@v1
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        run: flutter test --coverage
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v7
         with:
-          channel: "stable"
+          name: coverage
+          path: coverage/lcov.info
+          retention-days: 14
 
-      - name: Get Flutter dependencies
-        run: flutter pub get
+  build-android:
+    name: Android debug build
+    needs: analyze-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
 
-      - name: Build APK
-        run: flutter build apk --split-per-abi --release
-
-      - name: Push to Releases
-        uses: ncipollo/release-action@v1
+      - name: Set up Java
+        uses: actions/setup-java@v6
         with:
-          artifacts: "build/app/outputs/apk/release/*.apk"
-          replacesArtifacts: false
-          tag: v0.0.${{ github.run_number }}
-          token: ${{ secrets.TOKEN }}
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: gradle
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
+
+  release:
+    name: Release split APKs
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs:
+      - actionlint
+      - analyze-test
+      - build-android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: gradle
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Pick the next release tag
+        id: version
+        # Releases are numbered v0.0.N; continue after the highest existing tag.
+        run: |
+          last=$(git ls-remote --tags --refs origin 'v0.0.*' \
+            | sed -E 's#.*refs/tags/v0\.0\.##' \
+            | grep -E '^[0-9]+$' | sort -n | tail -n 1)
+          next=$(( ${last:-0} + 1 ))
+          echo "number=${next}" >> "$GITHUB_OUTPUT"
+          echo "tag=v0.0.${next}" >> "$GITHUB_OUTPUT"
+
+      - name: Configure release signing
+        # Optional: set ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+        # ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD to sign with a stable key.
+        # Without them the APKs are signed with the runner's debug key.
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No release keystore secrets; signing with the debug key."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release-keystore.jks
+          {
+            echo "storeFile=release-keystore.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+
+      - name: Get dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build split APKs
+        run: flutter build apk --release --split-per-abi --build-number=${{ steps.version.outputs.number }}
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ${{ steps.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: build/app/outputs/flutter-apk/app-*-release.apk
+          token: ${{ secrets.GITHUB_TOKEN }}
