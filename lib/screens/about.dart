@@ -95,32 +95,34 @@ class AboutPage extends StatelessWidget {
                       child: Wrap(
                         spacing: 10,
                         runSpacing: 10,
-                        children: const [
+                        // FontAwesome 11 wraps its glyphs in FaIconData;
+                        // SocialIconContainer takes the plain IconData.
+                        children: [
                           SocialIconContainer(
-                            platformIcon: FontAwesomeIcons.twitter,
+                            platformIcon: FontAwesomeIcons.twitter.data,
                             uri: 'https://twitter.com/cinemaxapp',
                           ),
                           SocialIconContainer(
-                            platformIcon: FontAwesomeIcons.instagram,
+                            platformIcon: FontAwesomeIcons.instagram.data,
                             uri: 'https://instagram.com/cinemax_app',
                           ),
                           SocialIconContainer(
-                            platformIcon: FontAwesomeIcons.telegram,
+                            platformIcon: FontAwesomeIcons.telegram.data,
                             uri: 'https://t.me/cinemaxapp',
                           ),
                           SocialIconContainer(
-                              platformIcon: FontAwesomeIcons.tiktok,
+                              platformIcon: FontAwesomeIcons.tiktok.data,
                               uri: 'https://www.tiktok.com/@cinemaxapp'),
                           SocialIconContainer(
-                            platformIcon: FontAwesomeIcons.facebook,
+                            platformIcon: FontAwesomeIcons.facebook.data,
                             uri:
                                 'https://m.facebook.com/profile.php?id=100086435380480',
                           ),
                           SocialIconContainer(
-                            platformIcon: FontAwesomeIcons.github,
+                            platformIcon: FontAwesomeIcons.github.data,
                             uri: 'https://github.com/beamlakaschalew/cinemax',
                           ),
-                          SocialIconContainer(
+                          const SocialIconContainer(
                               platformIcon: Icons.mail,
                               uri: 'mailto:cinemaxappinfo@gmail.com'),
                         ],

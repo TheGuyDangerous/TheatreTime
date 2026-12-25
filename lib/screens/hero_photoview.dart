@@ -79,11 +79,10 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
   }
 
   @pragma('vm:entry-point')
-  static void downloadCallback(
-      String id, DownloadTaskStatus status, int progress) {
-    final SendPort send =
-        IsolateNameServer.lookupPortByName('downloader_send_port')!;
-    send.send([id, status, progress]);
+  static void downloadCallback(String id, int status, int progress) {
+    // The port is gone once the photo view has been closed.
+    IsolateNameServer.lookupPortByName('downloader_send_port')
+        ?.send([id, status, progress]);
   }
 
   @override
@@ -93,10 +92,8 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
     IsolateNameServer.registerPortWithName(
         _port.sendPort, 'downloader_send_port');
     _port.listen((dynamic data) {
-      String id = data[0];
-      DownloadTaskStatus status = data[1];
-      int progress = data[2];
-      setState(() {});
+      // flutter_downloader >= 1.10 sends the status as its raw int value.
+      if (mounted) setState(() {});
     });
 
     FlutterDownloader.registerCallback(downloadCallback);
@@ -105,6 +102,7 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
   @override
   void dispose() {
     IsolateNameServer.removePortNameMapping('downloader_send_port');
+    _port.close();
     super.dispose();
   }
 

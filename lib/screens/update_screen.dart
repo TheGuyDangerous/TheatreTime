@@ -8,7 +8,7 @@ import 'package:TheatreTime/models/function.dart';
 import 'package:TheatreTime/models/update.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_download_manager/flutter_download_manager.dart';
-import 'package:open_file_plus/open_file_plus.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -120,7 +120,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                                 var fileName =
                                     "$savedDir/${downloadManager.getFileNameFromUrl(url)}";
                                 var file = File(fileName);
-                                OpenFile.open(file.path);
+                                OpenFilex.open(file.path);
                               },
                               onDelete: (url) async {
                                 var fileName =

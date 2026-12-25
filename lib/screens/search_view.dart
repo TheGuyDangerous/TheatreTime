@@ -44,7 +44,7 @@ class Search extends SearchDelegate<String> {
         disabledBorder: InputBorder.none,
       ),
       textTheme: TextTheme(
-        headline6: TextStyle(
+        titleLarge: TextStyle(
             color: isDark ? Colors.white : Colors.black, fontFamily: 'Poppins'),
       ),
       textSelectionTheme: TextSelectionThemeData(

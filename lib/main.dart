@@ -241,21 +241,22 @@ class _TheatreHomePageState extends State<TheatreHomePage>
                 tabBackgroundColor: Colors.transparent,
                 color:
                     isDark ? const Color(0xFFF7F7F7) : const Color(0xFF202124),
-                tabs: const [
+                tabs: [
+                  // GButton takes IconData; FontAwesome 11 keeps it in .data.
                   GButton(
-                    icon: FontAwesomeIcons.clapperboard,
+                    icon: FontAwesomeIcons.clapperboard.data,
                     text: 'Movies',
                   ),
                   GButton(
-                    icon: FontAwesomeIcons.tv,
+                    icon: FontAwesomeIcons.tv.data,
                     text: ' TV Shows',
                   ),
-                  GButton(
+                  const GButton(
                     icon: Icons.newspaper,
                     text: 'News',
                   ),
                   GButton(
-                    icon: FontAwesomeIcons.compass,
+                    icon: FontAwesomeIcons.compass.data,
                     text: 'Discover',
                   ),
                 ],

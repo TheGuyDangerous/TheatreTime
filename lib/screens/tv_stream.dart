@@ -1,10 +1,10 @@
-// ignore_for_file: avoid_print
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../utils/stream_embed.dart';
 
 class TVStream extends StatefulWidget {
   final String streamUrl;
@@ -21,18 +21,13 @@ class TVStreamState extends State<TVStream> {
   final GlobalKey webViewKey = GlobalKey();
 
   InAppWebViewController? webViewController;
-  InAppWebViewGroupOptions options = InAppWebViewGroupOptions(
-      crossPlatform: InAppWebViewOptions(
-        useShouldOverrideUrlLoading: true,
-        mediaPlaybackRequiresUserGesture: false,
-        supportZoom: false,
-      ),
-      android: AndroidInAppWebViewOptions(
-        useHybridComposition: true,
-      ),
-      ios: IOSInAppWebViewOptions(
-        allowsInlineMediaPlayback: true,
-      ));
+  InAppWebViewSettings settings = InAppWebViewSettings(
+    useShouldOverrideUrlLoading: true,
+    mediaPlaybackRequiresUserGesture: false,
+    supportZoom: false,
+    useHybridComposition: true,
+    allowsInlineMediaPlayback: true,
+  );
 
   late PullToRefreshController pullToRefreshController;
   String url = "";
@@ -44,7 +39,7 @@ class TVStreamState extends State<TVStream> {
     super.initState();
 
     pullToRefreshController = PullToRefreshController(
-      options: PullToRefreshOptions(
+      settings: PullToRefreshSettings(
         color: const Color(0xFFECB718),
       ),
       onRefresh: () async {
@@ -75,27 +70,8 @@ class TVStreamState extends State<TVStream> {
               InAppWebView(
                 key: webViewKey,
                 initialUrlRequest: URLRequest(
-                    url: Uri.dataFromString(
-                  '''
-            <html>
-            <header>
-            <meta name="viewport" 
-            content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
-            </header>
-            <body style="margin:0;background-color:#FFF;">
-            <iframe 
-            frameborder="0"
-            width="100%" 
-            height="100%" 
-            src="${widget.streamUrl}" 
-            allowfullscreen>
-            </iframe>
-            </body>
-            </html>
-      ''',
-                  mimeType: 'text/html',
-                )),
-                initialOptions: options,
+                    url: WebUri.uri(embedDataUri(widget.streamUrl))),
+                initialSettings: settings,
                 pullToRefreshController: pullToRefreshController,
                 onWebViewCreated: (controller) {
                   webViewController = controller;
@@ -106,11 +82,10 @@ class TVStreamState extends State<TVStream> {
                     urlController.text = this.url;
                   });
                 },
-                androidOnPermissionRequest:
-                    (controller, origin, resources) async {
-                  return PermissionRequestResponse(
-                      resources: resources,
-                      action: PermissionRequestResponseAction.GRANT);
+                onPermissionRequest: (controller, request) async {
+                  return PermissionResponse(
+                      resources: request.resources,
+                      action: PermissionResponseAction.GRANT);
                 },
                 shouldOverrideUrlLoading: (controller, navigationAction) async {
                   var uri = navigationAction.request.url!;
@@ -143,7 +118,7 @@ class TVStreamState extends State<TVStream> {
                     urlController.text = this.url;
                   });
                 },
-                onLoadError: (controller, url, code, message) {
+                onReceivedError: (controller, request, error) {
                   pullToRefreshController.endRefreshing();
                 },
                 onProgressChanged: (controller, progress) {
@@ -155,14 +130,14 @@ class TVStreamState extends State<TVStream> {
                     urlController.text = url;
                   });
                 },
-                onUpdateVisitedHistory: (controller, url, androidIsReload) {
+                onUpdateVisitedHistory: (controller, url, isReload) {
                   setState(() {
                     this.url = url.toString();
                     urlController.text = this.url;
                   });
                 },
                 onConsoleMessage: (controller, consoleMessage) {
-                  print(consoleMessage);
+                  debugPrint(consoleMessage.toString());
                 },
               ),
               progress < 1.0

@@ -269,7 +269,7 @@ class _DiscoverMoviesTabState extends State<DiscoverMoviesTab> {
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold)),
                       ),
-                      Icon(
+                      FaIcon(
                         FontAwesomeIcons.wandMagicSparkles,
                         color: Colors.white,
                       )

@@ -262,7 +262,7 @@ class _DiscoverTVTabState extends State<DiscoverTVTab> {
                         padding: EdgeInsets.only(right: 8.0),
                         child: Text('Discover'),
                       ),
-                      Icon(FontAwesomeIcons.wandMagicSparkles)
+                      FaIcon(FontAwesomeIcons.wandMagicSparkles)
                     ],
                   )),
             )

@@ -1,7 +1,6 @@
 // ignore_for_file: avoid_unnecessary_containers
 
 import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/provider/mixpanel_provider.dart';
 import 'package:TheatreTime/screens/settings.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -29,7 +28,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
   @override
   Widget build(BuildContext context) {
     final isDark = Provider.of<DarkthemeProvider>(context).darktheme;
-    final mixpanel = Provider.of<MixpanelProvider>(context).mixpanel;
     return Drawer(
       child: Container(
         color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),

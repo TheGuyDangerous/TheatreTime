@@ -1,10 +1,9 @@
-import 'package:TheatreTime/provider/news_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
-import 'package:web_scraper/web_scraper.dart';
 
 import '../provider/darktheme_provider.dart';
+import '../utils/html_scraper.dart';
 
 class NewsPage extends StatefulWidget {
   const NewsPage({
@@ -92,7 +91,7 @@ class _NewsPageState extends State<NewsPage>
                 children: [
                   Padding(
                       padding: const EdgeInsets.only(right: 8.0),
-                      child: Icon(
+                      child: FaIcon(
                         FontAwesomeIcons.user,
                         color: isDark
                             ? const Color(0xFFF7F7F7)
@@ -163,7 +162,7 @@ class NewsView extends StatefulWidget {
 
 class _NewsViewState extends State<NewsView>
     with AutomaticKeepAliveClientMixin {
-  final webScraper = WebScraper('https://imdb.com');
+  final webScraper = HtmlScraper('https://imdb.com');
   List<Map<String, dynamic>>? articleNames;
   List<Map<String, dynamic>>? atricleImage;
   List<Map<String, dynamic>>? articleWebsite;

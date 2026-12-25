@@ -9,9 +9,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
-import 'package:web_scraper/web_scraper.dart';
 
 import '../constants/api_constants.dart';
+import '../utils/html_scraper.dart';
 import 'player.dart';
 
 class TVVideoLoader extends StatefulWidget {
@@ -36,7 +36,7 @@ class TVVideoLoader extends StatefulWidget {
 class _TVVideoLoaderState extends State<TVVideoLoader> {
   List<VideoQalityUrls>? videoUrls = [];
   late Uri completem3u8;
-  final webScraper = WebScraper(TWOEMBED_BASE_URL);
+  final webScraper = HtmlScraper(TWOEMBED_BASE_URL);
   List<Map<String, dynamic>>? videoSrc;
 
   @override
