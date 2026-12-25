@@ -1,4 +1,4 @@
-import 'package:TheatreTime/models/image_preferences.dart';
+import 'package:theatretime/models/image_preferences.dart';
 import 'package:flutter/material.dart';
 
 class ImagequalityProvider with ChangeNotifier {

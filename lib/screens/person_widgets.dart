@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_unnecessary_containers
 
-import 'package:TheatreTime/screens/common_widgets.dart';
-import 'package:TheatreTime/screens/hero_photoview.dart';
+import 'package:theatretime/screens/common_widgets.dart';
+import 'package:theatretime/screens/hero_photoview.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

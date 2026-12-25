@@ -1,11 +1,11 @@
 // ignore_for_file: avoid_unnecessary_containers
-import 'package:TheatreTime/constants/theme_data.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/provider/default_home_provider.dart';
-import 'package:TheatreTime/provider/imagequality_provider.dart';
-import 'package:TheatreTime/provider/mixpanel_provider.dart';
-import 'package:TheatreTime/screens/discover.dart';
-import 'package:TheatreTime/screens/landing_screen.dart';
+import 'package:theatretime/constants/theme_data.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/default_home_provider.dart';
+import 'package:theatretime/provider/imagequality_provider.dart';
+import 'package:theatretime/provider/mixpanel_provider.dart';
+import 'package:theatretime/screens/discover.dart';
+import 'package:theatretime/screens/landing_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

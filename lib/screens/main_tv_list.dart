@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:TheatreTime/models/tv.dart';
-import 'package:TheatreTime/screens/tv_detail.dart';
+import 'package:theatretime/models/tv.dart';
+import 'package:theatretime/screens/tv_detail.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;

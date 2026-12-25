@@ -1,7 +1,7 @@
-import 'package:TheatreTime/provider/adultmode_provider.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/provider/default_home_provider.dart';
-import 'package:TheatreTime/provider/imagequality_provider.dart';
+import 'package:theatretime/provider/adultmode_provider.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/default_home_provider.dart';
+import 'package:theatretime/provider/imagequality_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

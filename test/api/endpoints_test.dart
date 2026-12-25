@@ -1,5 +1,5 @@
-import 'package:TheatreTime/api/endpoints.dart';
-import 'package:TheatreTime/constants/api_constants.dart';
+import 'package:theatretime/api/endpoints.dart';
+import 'package:theatretime/constants/api_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Replaces the API key so a failing expectation never prints it.

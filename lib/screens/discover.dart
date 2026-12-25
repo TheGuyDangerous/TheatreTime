@@ -1,6 +1,6 @@
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/screens/discover_movies_tab.dart';
-import 'package:TheatreTime/screens/discover_tv_tab.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/screens/discover_movies_tab.dart';
+import 'package:theatretime/screens/discover_tv_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 

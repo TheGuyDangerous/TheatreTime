@@ -2,10 +2,10 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:TheatreTime/models/dropdown_select.dart';
-import 'package:TheatreTime/models/filter_chip.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/screens/photoview.dart';
+import 'package:theatretime/models/dropdown_select.dart';
+import 'package:theatretime/models/filter_chip.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/screens/photoview.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';

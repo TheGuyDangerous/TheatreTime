@@ -1,7 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'package:TheatreTime/constants/app_constants.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
+import 'package:theatretime/constants/app_constants.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hls_parser/flutter_hls_parser.dart';

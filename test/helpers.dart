@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:TheatreTime/constants/theme_data.dart';
-import 'package:TheatreTime/provider/adultmode_provider.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/provider/default_home_provider.dart';
-import 'package:TheatreTime/provider/imagequality_provider.dart';
-import 'package:TheatreTime/provider/mixpanel_provider.dart';
+import 'package:theatretime/constants/theme_data.dart';
+import 'package:theatretime/provider/adultmode_provider.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/default_home_provider.dart';
+import 'package:theatretime/provider/imagequality_provider.dart';
+import 'package:theatretime/provider/mixpanel_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';

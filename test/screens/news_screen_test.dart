@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:TheatreTime/screens/news_screen.dart';
-import 'package:TheatreTime/utils/html_scraper.dart';
+import 'package:theatretime/screens/news_screen.dart';
+import 'package:theatretime/utils/html_scraper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

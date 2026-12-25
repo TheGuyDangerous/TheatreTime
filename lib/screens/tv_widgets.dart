@@ -1,10 +1,10 @@
 // ignore_for_file: avoid_unnecessary_containers
 import 'dart:convert';
 
-import 'package:TheatreTime/models/dropdown_select.dart';
-import 'package:TheatreTime/models/filter_chip.dart';
-import 'package:TheatreTime/provider/adultmode_provider.dart';
-import 'package:TheatreTime/screens/guest_star_detail.dart';
+import 'package:theatretime/models/dropdown_select.dart';
+import 'package:theatretime/models/filter_chip.dart';
+import 'package:theatretime/provider/adultmode_provider.dart';
+import 'package:theatretime/screens/guest_star_detail.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';

@@ -1,7 +1,7 @@
-import 'package:TheatreTime/api/endpoints.dart';
-import 'package:TheatreTime/models/function.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/screens/common_widgets.dart';
+import 'package:theatretime/api/endpoints.dart';
+import 'package:theatretime/models/function.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/screens/common_widgets.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';

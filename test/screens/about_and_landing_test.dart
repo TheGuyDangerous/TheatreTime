@@ -1,6 +1,6 @@
-import 'package:TheatreTime/main.dart';
-import 'package:TheatreTime/screens/about.dart';
-import 'package:TheatreTime/screens/landing_screen.dart';
+import 'package:theatretime/main.dart';
+import 'package:theatretime/screens/about.dart';
+import 'package:theatretime/screens/landing_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

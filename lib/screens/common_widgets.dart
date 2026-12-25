@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_unnecessary_containers
 
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/screens/settings.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/screens/settings.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';

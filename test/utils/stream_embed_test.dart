@@ -1,4 +1,4 @@
-import 'package:TheatreTime/utils/stream_embed.dart';
+import 'package:theatretime/utils/stream_embed.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

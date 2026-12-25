@@ -1,7 +1,7 @@
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/screens/movie_video_loader.dart';
-import 'package:TheatreTime/screens/tv_video_loader.dart';
-import 'package:TheatreTime/utils/html_scraper.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/screens/movie_video_loader.dart';
+import 'package:theatretime/screens/tv_video_loader.dart';
+import 'package:theatretime/utils/html_scraper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;

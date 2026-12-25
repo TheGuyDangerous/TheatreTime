@@ -1,7 +1,7 @@
-import 'package:TheatreTime/main.dart';
-import 'package:TheatreTime/screens/landing_screen.dart';
-import 'package:TheatreTime/screens/news_screen.dart';
-import 'package:TheatreTime/screens/settings.dart';
+import 'package:theatretime/main.dart';
+import 'package:theatretime/screens/landing_screen.dart';
+import 'package:theatretime/screens/news_screen.dart';
+import 'package:theatretime/screens/settings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';

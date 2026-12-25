@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:TheatreTime/models/update.dart';
+import 'package:theatretime/models/update.dart';
 import 'package:http/http.dart' as http;
 
 import '/models/credits.dart';

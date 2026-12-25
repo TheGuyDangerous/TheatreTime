@@ -1,12 +1,12 @@
-import 'package:TheatreTime/models/credits.dart';
-import 'package:TheatreTime/models/genres.dart';
-import 'package:TheatreTime/models/images.dart';
-import 'package:TheatreTime/models/movie.dart';
-import 'package:TheatreTime/models/person.dart';
-import 'package:TheatreTime/models/tv.dart';
-import 'package:TheatreTime/models/update.dart';
-import 'package:TheatreTime/models/videos.dart';
-import 'package:TheatreTime/models/watch_providers.dart';
+import 'package:theatretime/models/credits.dart';
+import 'package:theatretime/models/genres.dart';
+import 'package:theatretime/models/images.dart';
+import 'package:theatretime/models/movie.dart';
+import 'package:theatretime/models/person.dart';
+import 'package:theatretime/models/tv.dart';
+import 'package:theatretime/models/update.dart';
+import 'package:theatretime/models/videos.dart';
+import 'package:theatretime/models/watch_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> _movie(int id, {String title = 'Fight Club'}) => {

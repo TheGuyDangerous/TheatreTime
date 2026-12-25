@@ -2,10 +2,10 @@
 
 import 'dart:io';
 
-import 'package:TheatreTime/constants/api_constants.dart';
-import 'package:TheatreTime/constants/app_constants.dart';
-import 'package:TheatreTime/models/function.dart';
-import 'package:TheatreTime/models/update.dart';
+import 'package:theatretime/constants/api_constants.dart';
+import 'package:theatretime/constants/app_constants.dart';
+import 'package:theatretime/models/function.dart';
+import 'package:theatretime/models/update.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_download_manager/flutter_download_manager.dart';
 import 'package:open_filex/open_filex.dart';
