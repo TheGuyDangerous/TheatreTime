@@ -31,6 +31,25 @@ jobs:
           bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
           ./actionlint -color
 
+  version:
+    name: Next release version
+    runs-on: ubuntu-latest
+    outputs:
+      number: ${{ steps.version.outputs.number }}
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Pick the next release tag
+        id: version
+        # Releases are numbered v0.0.N; continue after the highest existing tag.
+        # Runs on main are serialised by the workflow concurrency group.
+        run: |
+          last=$(git ls-remote --tags --refs "https://github.com/${GITHUB_REPOSITORY}.git" 'v0.0.*' \
+            | sed -E 's#.*refs/tags/v0\.0\.##' \
+            | grep -E '^[0-9]+$' | sort -n | tail -n 1)
+          next=$(( ${last:-0} + 1 ))
+          echo "number=${next}" >> "$GITHUB_OUTPUT"
+          echo "tag=v0.0.${next}" >> "$GITHUB_OUTPUT"
+
   analyze-test:
     name: Analyze and test
     runs-on: ubuntu-latest
@@ -96,13 +115,53 @@ jobs:
           path: build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 7
 
+  build-ios:
+    name: iOS build (unsigned)
+    needs: version
+    runs-on: xcode-27
+    env:
+      IPA_NAME: TheatreTime-${{ needs.version.outputs.tag }}-ios-unsigned.ipa
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Build iOS app without signing
+        run: flutter build ios --release --no-codesign --build-number=${{ needs.version.outputs.number }}
+
+      - name: Package unsigned IPA
+        run: |
+          rm -rf build/ios/ipa-unsigned
+          mkdir -p build/ios/ipa-unsigned/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios/ipa-unsigned/Payload/
+          (cd build/ios/ipa-unsigned && zip -qry "$IPA_NAME" Payload)
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-ipa
+          path: build/ios/ipa-unsigned/${{ env.IPA_NAME }}
+          if-no-files-found: error
+          retention-days: 7
+
   release:
-    name: Release split APKs
+    name: Release APKs and IPA
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs:
+      - version
       - actionlint
       - analyze-test
       - build-android
+      - build-ios
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -126,17 +185,6 @@ jobs:
           channel: stable
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
-
-      - name: Pick the next release tag
-        id: version
-        # Releases are numbered v0.0.N; continue after the highest existing tag.
-        run: |
-          last=$(git ls-remote --tags --refs origin 'v0.0.*' \
-            | sed -E 's#.*refs/tags/v0\.0\.##' \
-            | grep -E '^[0-9]+$' | sort -n | tail -n 1)
-          next=$(( ${last:-0} + 1 ))
-          echo "number=${next}" >> "$GITHUB_OUTPUT"
-          echo "tag=v0.0.${next}" >> "$GITHUB_OUTPUT"
 
       - name: Configure release signing
         # Optional: set ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
@@ -164,15 +212,27 @@ jobs:
         run: flutter pub get --enforce-lockfile
 
       - name: Build split APKs
-        run: flutter build apk --release --split-per-abi --build-number=${{ steps.version.outputs.number }}
+        run: flutter build apk --release --split-per-abi --build-number=${{ needs.version.outputs.number }}
+
+      - name: Download unsigned IPA
+        uses: actions/download-artifact@v8
+        with:
+          name: ios-ipa
+          path: build/ios-release
 
       - name: Publish release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          name: ${{ steps.version.outputs.tag }}
+          tag_name: ${{ needs.version.outputs.tag }}
+          name: ${{ needs.version.outputs.tag }}
           target_commitish: ${{ github.sha }}
+          body: |
+            ### Installing
+            - **Android:** install the APK for your phone's CPU (`arm64-v8a` for almost every recent phone).
+            - **iOS:** `TheatreTime-${{ needs.version.outputs.tag }}-ios-unsigned.ipa` is **not signed**, because CI has no Apple certificate. Re-sign it while installing, with [Sideloadly](https://sideloadly.io) or [AltStore](https://altstore.io) and your own Apple ID.
           generate_release_notes: true
           fail_on_unmatched_files: true
-          files: build/app/outputs/flutter-apk/app-*-release.apk
+          files: |
+            build/app/outputs/flutter-apk/app-*-release.apk
+            build/ios-release/*.ipa
           token: ${{ secrets.GITHUB_TOKEN }}
