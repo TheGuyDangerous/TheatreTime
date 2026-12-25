@@ -6,12 +6,16 @@
 
 Your one-stop app for movie cravings, binge-worthy series, entertainment news, and so much more. And yesss, you can watch them right here too ;)
 
-[![made-with-flutter](https://img.shields.io/badge/Made%20with-Flutter-1f425f.svg)](https://flutter.dev/) ![Release](https://img.shields.io/github/v/release/TheGuyDangerous/TheatreTime) ![Downloads](https://img.shields.io/github/downloads/TheGuyDangerous/TheatreTime/total)
+[![made-with-flutter](https://img.shields.io/badge/Made%20with-Flutter-1f425f.svg)](https://flutter.dev/)
+[![Release](https://img.shields.io/github/v/release/TheGuyDangerous/TheatreTime)](https://github.com/TheGuyDangerous/TheatreTime/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/TheGuyDangerous/TheatreTime/total)](https://github.com/TheGuyDangerous/TheatreTime/releases)
 [![Build](https://github.com/TheGuyDangerous/TheatreTime/actions/workflows/dart.yml/badge.svg)](https://github.com/TheGuyDangerous/TheatreTime/actions/workflows/dart.yml)
 
 ### Don't forget to :star: the repo
 
-[![GitHub stars](https://img.shields.io/github/stars/TheGuyDangerous/TheatreTime.svg?style=social&label=Star)](https://github.com//TheGuyDangerous/TheatreTime) ![GitHub forks](https://img.shields.io/github/forks/TheGuyDangerous/TheatreTime.svg?style=social&label=Forks) ![GitHub followers](https://img.shields.io/github/followers/TheGuyDangerous.svg?style=social&label=Follow)
+[![GitHub stars](https://img.shields.io/github/stars/TheGuyDangerous/TheatreTime.svg?style=social&label=Star)](https://github.com/TheGuyDangerous/TheatreTime/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/TheGuyDangerous/TheatreTime.svg?style=social&label=Forks)](https://github.com/TheGuyDangerous/TheatreTime/network/members)
+[![GitHub followers](https://img.shields.io/github/followers/TheGuyDangerous.svg?style=social&label=Follow)](https://github.com/TheGuyDangerous)
 
 </div>
 
@@ -26,6 +30,7 @@ Your one-stop app for movie cravings, binge-worthy series, entertainment news, a
 </div>
 
 ---
+
  ## Features
 
 - A Fully functional stand-alone movie streaming app.
@@ -55,42 +60,39 @@ Check it out yourself :)
 
 <img src="https://user-images.githubusercontent.com/78858516/280604382-cb328f07-9fff-4489-8e86-c7c5f2328da9.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/280606263-4f953d04-c760-4919-9843-feb877432372.png?raw=true" width="32%"> <img src="https://user-images.githubusercontent.com/78858516/280607652-fdba4fa9-cc58-4999-ad0e-39fbcbf36849.png?raw=true" width="32%">
 
-
 ## Building from Source
 
 1. If you don't have Flutter SDK installed, please visit official [Flutter](https://flutter.dev/) site.
-2. Fetch latest source code from master branch.
+2. Fetch latest source code from main branch.
 
-```
+```bash
 git clone https://github.com/TheGuyDangerous/TheatreTime.git
 ```
 
 3. Run the app with Android Studio or VS Code. Or the command line:
 
-```
+```bash
 flutter pub get
 flutter run
 ```
 
-
 ---
 
-### Domains Used
+## Domains Used
 
 1. Flutter
 2. 2embed Api
 3. IMDB api
 4. MovieDB api
 5. News api
----
 
+---
 
 # Requirements
 - Android Version : sdk 21 and above
 - Connectivity : Active internet connection
 - Device permission :
                       1. Notifications
-
 
 ---
 
@@ -130,6 +132,3 @@ Contributions are welcome. Please read our [contributing guidelines](https://git
 ## Facing any Issue?
 
 Have a look at some [common Issues](https://github.com/TheGuyDangerous/TheatreTime/wiki/Common-Issues) that you might face. If your problem is not there, feel free to open an Issue :)
-
-
-
