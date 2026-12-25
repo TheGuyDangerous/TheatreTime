@@ -13,8 +13,8 @@ Your one-stop app for movie cravings, binge-worthy series, entertainment news, a
 
 ### Don't forget to :star: the repo
 
-[![GitHub stars](https://img.shields.io/github/stars/TheGuyDangerous/TheatreTime.svg?style=social&label=Star)](https://github.com/TheGuyDangerous/TheatreTime/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/TheGuyDangerous/TheatreTime.svg?style=social&label=Forks)](https://github.com/TheGuyDangerous/TheatreTime/network/members)
+[![GitHub stars](https://img.shields.io/github/stars/TheGuyDangerous/TheatreTime.svg?style=social&label=Star)](https://github.com/TheGuyDangerous/TheatreTime)
+[![GitHub forks](https://img.shields.io/github/forks/TheGuyDangerous/TheatreTime.svg?style=social&label=Forks)](https://github.com/TheGuyDangerous/TheatreTime/forks)
 [![GitHub followers](https://img.shields.io/github/followers/TheGuyDangerous.svg?style=social&label=Follow)](https://github.com/TheGuyDangerous)
 
 </div>
