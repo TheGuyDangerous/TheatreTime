@@ -1,4 +1,4 @@
-import 'package:TheatreTime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -23,14 +23,14 @@ class SeasonsDetail extends StatefulWidget {
   final TVDetails tvDetails;
 
   const SeasonsDetail({
-    Key? key,
+    super.key,
     required this.seasons,
     required this.adult,
     required this.heroId,
     required this.tvDetails,
     this.seriesName,
     this.tvId,
-  }) : super(key: key);
+  });
 
   @override
   SeasonsDetailState createState() => SeasonsDetailState();
@@ -110,9 +110,9 @@ class SeasonsDetailState extends State<SeasonsDetail>
                               end: FractionalOffset.topCenter,
                               colors: [
                                 const Color(0xFFECB718),
-                                const Color(0xFFECB718).withOpacity(0.3),
-                                const Color(0xFFECB718).withOpacity(0.2),
-                                const Color(0xFFECB718).withOpacity(0.1),
+                                const Color(0xFFECB718).withValues(alpha: 0.3),
+                                const Color(0xFFECB718).withValues(alpha: 0.2),
+                                const Color(0xFFECB718).withValues(alpha: 0.1),
                               ],
                               stops: const [
                                 0.0,

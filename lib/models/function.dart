@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:TheatreTime/models/update.dart';
+import 'package:theatretime/models/update.dart';
 import 'package:http/http.dart' as http;
 
 import '/models/credits.dart';
@@ -12,219 +12,79 @@ import '/models/tv.dart';
 import '/models/videos.dart';
 import '/models/watch_providers.dart';
 
-Future<List<Movie>> fetchMovies(String api) async {
-  MovieList movieList;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  movieList = MovieList.fromJson(decodeRes);
-  return movieList.movies ?? [];
+/// How long a TMDB (or update check) request may take.
+const Duration requestTimeout = Duration(seconds: 10);
+
+/// GETs [api] and decodes its JSON body.
+///
+/// The body is decoded whatever the status code, because TMDB answers errors
+/// with a JSON body that the models parse into empty values. A timeout or a
+/// network error becomes a 408 with a non-JSON body, so it surfaces as a
+/// [FormatException], exactly as it did before these helpers were shared.
+///
+/// Requests go through the top-level `http.get`, so tests can swap the client
+/// with `http.runWithClient`.
+Future<Map<String, dynamic>> _getJson(String api) async {
+  final res = await http
+      .get(Uri.parse(api))
+      .timeout(requestTimeout, onTimeout: () => http.Response('Error', 408))
+      .onError((error, stackTrace) => http.Response('Error', 408));
+  return jsonDecode(res.body) as Map<String, dynamic>;
 }
 
-Future<List<Movie>> fetchCollectionMovies(String api) async {
-  CollectionMovieList collectionMovieList;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  collectionMovieList = CollectionMovieList.fromJson(decodeRes);
-  return collectionMovieList.movies ?? [];
-}
+Future<List<Movie>> fetchMovies(String api) async =>
+    MovieList.fromJson(await _getJson(api)).movies ?? [];
 
-Future fetchCollectionDetails(String api) async {
-  CollectionDetails collectionDetails;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  collectionDetails = CollectionDetails.fromJson(decodeRes);
-  return collectionDetails;
-}
+Future<List<Movie>> fetchCollectionMovies(String api) async =>
+    CollectionMovieList.fromJson(await _getJson(api)).movies ?? [];
 
-Future<List<Movie>> fetchPersonMovies(String api) async {
-  PersonMoviesList personMoviesList;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  personMoviesList = PersonMoviesList.fromJson(decodeRes);
-  return personMoviesList.movies ?? [];
-}
+Future<CollectionDetails> fetchCollectionDetails(String api) async =>
+    CollectionDetails.fromJson(await _getJson(api));
 
-Future<Images> fetchImages(String api) async {
-  Images images;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  images = Images.fromJson(decodeRes);
-  return images;
-}
+Future<List<Movie>> fetchPersonMovies(String api) async =>
+    PersonMoviesList.fromJson(await _getJson(api)).movies ?? [];
 
-Future<PersonImages> fetchPersonImages(String api) async {
-  PersonImages personImages;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  personImages = PersonImages.fromJson(decodeRes);
-  return personImages;
-}
+Future<Images> fetchImages(String api) async =>
+    Images.fromJson(await _getJson(api));
 
-Future<Videos> fetchVideos(String api) async {
-  Videos videos;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  videos = Videos.fromJson(decodeRes);
-  return videos;
-}
+Future<PersonImages> fetchPersonImages(String api) async =>
+    PersonImages.fromJson(await _getJson(api));
 
-Future<Credits> fetchCredits(String api) async {
-  Credits credits;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  credits = Credits.fromJson(decodeRes);
-  return credits;
-}
+Future<Videos> fetchVideos(String api) async =>
+    Videos.fromJson(await _getJson(api));
 
-Future<List<Person>> fetchPerson(String api) async {
-  PersonList credits;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  credits = PersonList.fromJson(decodeRes);
-  return credits.person ?? [];
-}
+Future<Credits> fetchCredits(String api) async =>
+    Credits.fromJson(await _getJson(api));
 
-Future<List<Genres>> fetchGenre(String api) async {
-  GenreList newGenreList;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  newGenreList = GenreList.fromJson(decodeRes);
-  return newGenreList.genre ?? [];
-}
+Future<List<Person>> fetchPerson(String api) async =>
+    PersonList.fromJson(await _getJson(api)).person ?? [];
 
-Future fetchSocialLinks(String api) async {
-  ExternalLinks externalLinks;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  externalLinks = ExternalLinks.fromJson(decodeRes);
-  return externalLinks;
-}
+Future<List<Genres>> fetchGenre(String api) async =>
+    GenreList.fromJson(await _getJson(api)).genre ?? [];
 
-Future fetchBelongsToCollection(String api) async {
-  BelongsToCollection belongsToCollection;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  belongsToCollection = BelongsToCollection.fromJson(decodeRes);
-  return belongsToCollection;
-}
+Future<ExternalLinks> fetchSocialLinks(String api) async =>
+    ExternalLinks.fromJson(await _getJson(api));
 
-Future<MovieDetails> fetchMovieDetails(String api) async {
-  MovieDetails movieDetails;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  movieDetails = MovieDetails.fromJson(decodeRes);
-  return movieDetails;
-}
+Future<BelongsToCollection> fetchBelongsToCollection(String api) async =>
+    BelongsToCollection.fromJson(await _getJson(api));
 
-// Future<Credits> fetchPerson(String api) async {
-//   Credits credits;
-//   var res = await http.get(Uri.parse(api));
-//   var decodeRes = jsonDecode(res.body);
-//   credits = Credits.fromJson(decodeRes);
-//   return credits;
-// }
+Future<MovieDetails> fetchMovieDetails(String api) async =>
+    MovieDetails.fromJson(await _getJson(api));
 
-Future<PersonDetails> fetchPersonDetails(String api) async {
-  PersonDetails personDetails;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  personDetails = PersonDetails.fromJson(decodeRes);
-  return personDetails;
-}
+Future<PersonDetails> fetchPersonDetails(String api) async =>
+    PersonDetails.fromJson(await _getJson(api));
 
-Future<WatchProviders> fetchWatchProviders(String api) async {
-  WatchProviders watchProviders;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  watchProviders = WatchProviders.fromJson(decodeRes);
-  return watchProviders;
-}
+Future<WatchProviders> fetchWatchProviders(String api) async =>
+    WatchProviders.fromJson(await _getJson(api));
 
-Future<List<TV>> fetchTV(String api) async {
-  TVList tvList;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  tvList = TVList.fromJson(decodeRes);
-  return tvList.tvSeries ?? [];
-}
+Future<List<TV>> fetchTV(String api) async =>
+    TVList.fromJson(await _getJson(api)).tvSeries ?? [];
 
-Future<TVDetails> fetchTVDetails(String api) async {
-  TVDetails tvDetails;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  tvDetails = TVDetails.fromJson(decodeRes);
-  return tvDetails;
-}
+Future<TVDetails> fetchTVDetails(String api) async =>
+    TVDetails.fromJson(await _getJson(api));
 
-Future<List<TV>> fetchPersonTV(String api) async {
-  PersonTVList personTVList;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  personTVList = PersonTVList.fromJson(decodeRes);
-  return personTVList.tv ?? [];
-}
+Future<List<TV>> fetchPersonTV(String api) async =>
+    PersonTVList.fromJson(await _getJson(api)).tv ?? [];
 
-Future checkForUpdate(String api) async {
-  UpdateChecker updateChecker;
-  var res = await http.get(Uri.parse(api)).timeout(const Duration(seconds: 10),
-      onTimeout: () {
-    return http.Response('Error', 408);
-  }).onError((error, stackTrace) => http.Response('Error', 408));
-  var decodeRes = jsonDecode(res.body);
-  updateChecker = UpdateChecker.fromJson(decodeRes);
-  return updateChecker;
-}
+Future<UpdateChecker> checkForUpdate(String api) async =>
+    UpdateChecker.fromJson(await _getJson(api));

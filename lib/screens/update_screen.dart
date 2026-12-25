@@ -2,20 +2,20 @@
 
 import 'dart:io';
 
-import 'package:TheatreTime/constants/api_constants.dart';
-import 'package:TheatreTime/constants/app_constants.dart';
-import 'package:TheatreTime/models/function.dart';
-import 'package:TheatreTime/models/update.dart';
+import 'package:theatretime/constants/api_constants.dart';
+import 'package:theatretime/constants/app_constants.dart';
+import 'package:theatretime/models/function.dart';
+import 'package:theatretime/models/update.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_download_manager/flutter_download_manager.dart';
-import 'package:open_file_plus/open_file_plus.dart';
+import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/darktheme_provider.dart';
 
 class UpdateScreen extends StatefulWidget {
-  const UpdateScreen({Key? key}) : super(key: key);
+  const UpdateScreen({super.key});
 
   @override
   State<UpdateScreen> createState() => _UpdateScreenState();
@@ -120,7 +120,7 @@ class _UpdateScreenState extends State<UpdateScreen> {
                                 var fileName =
                                     "$savedDir/${downloadManager.getFileNameFromUrl(url)}";
                                 var file = File(fileName);
-                                OpenFile.open(file.path);
+                                OpenFilex.open(file.path);
                               },
                               onDelete: (url) async {
                                 var fileName =
@@ -154,14 +154,13 @@ class ListItem extends StatefulWidget {
   String appVersion;
 
   ListItem(
-      {Key? key,
+      {super.key,
       required this.url,
       required this.onDownloadPlayPausedPressed,
       required this.onOpen,
       required this.appVersion,
       required this.onDelete,
-      this.downloadTask})
-      : super(key: key);
+      this.downloadTask});
 
   @override
   State<ListItem> createState() => _ListItemState();

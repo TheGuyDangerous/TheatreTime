@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class AdultModePreferences {
   static const ADULT_MODE_STATUS = "adultStatus";
 
-  setAdultMode(bool value) async {
+  Future<void> setAdultMode(bool value) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.setBool(ADULT_MODE_STATUS, value);
   }

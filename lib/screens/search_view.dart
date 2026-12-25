@@ -1,7 +1,7 @@
-import 'package:TheatreTime/api/endpoints.dart';
-import 'package:TheatreTime/models/function.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/screens/common_widgets.dart';
+import 'package:theatretime/api/endpoints.dart';
+import 'package:theatretime/models/function.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/screens/common_widgets.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
@@ -44,7 +44,7 @@ class Search extends SearchDelegate<String> {
         disabledBorder: InputBorder.none,
       ),
       textTheme: TextTheme(
-        headline6: TextStyle(
+        titleLarge: TextStyle(
             color: isDark ? Colors.white : Colors.black, fontFamily: 'Poppins'),
       ),
       textSelectionTheme: TextSelectionThemeData(
@@ -194,7 +194,7 @@ class Search extends SearchDelegate<String> {
     );
   }
 
-  Widget searchSuggestionVerticalScrollShimmer(isDark) => Container(
+  Widget searchSuggestionVerticalScrollShimmer(bool isDark) => Container(
       color: isDark ? Colors.black : Colors.white,
       child: Column(
         children: [
@@ -290,7 +290,7 @@ class Search extends SearchDelegate<String> {
         ],
       ));
 
-  Widget searchedPersonShimmer(isDark) => Container(
+  Widget searchedPersonShimmer(bool isDark) => Container(
       color: isDark ? Colors.black : Colors.white,
       child: ListView.builder(
           physics: const BouncingScrollPhysics(),

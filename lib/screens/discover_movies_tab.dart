@@ -9,7 +9,7 @@ import '../models/filter_chip.dart';
 import 'discover_movie_result.dart';
 
 class DiscoverMoviesTab extends StatefulWidget {
-  const DiscoverMoviesTab({Key? key}) : super(key: key);
+  const DiscoverMoviesTab({super.key});
 
   @override
   State<DiscoverMoviesTab> createState() => _DiscoverMoviesTabState();
@@ -37,7 +37,7 @@ class _DiscoverMoviesTabState extends State<DiscoverMoviesTab> {
   final List<String> providersName = <String>[];
   final List<String> providersId = <String>[];
 
-  void setSliderValue(newValue) {
+  void setSliderValue(double newValue) {
     setState(() {
       movieTotalRatingSlider = newValue;
     });
@@ -240,10 +240,10 @@ class _DiscoverMoviesTabState extends State<DiscoverMoviesTab> {
               padding: const EdgeInsets.all(8.0),
               child: ElevatedButton(
                   style: ButtonStyle(
-                      minimumSize: MaterialStateProperty.all(
+                      minimumSize: WidgetStateProperty.all(
                           const Size(double.infinity, 50)),
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0xFFECB718))),
+                          WidgetStateProperty.all(const Color(0xFFECB718))),
                   onPressed: () {
                     joinGenreStrings();
                     joinProviderStrings();
@@ -269,7 +269,7 @@ class _DiscoverMoviesTabState extends State<DiscoverMoviesTab> {
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold)),
                       ),
-                      Icon(
+                      FaIcon(
                         FontAwesomeIcons.wandMagicSparkles,
                         color: Colors.white,
                       )

@@ -1,12 +1,12 @@
-import 'package:TheatreTime/provider/adultmode_provider.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/provider/default_home_provider.dart';
-import 'package:TheatreTime/provider/imagequality_provider.dart';
+import 'package:theatretime/provider/adultmode_provider.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/default_home_provider.dart';
+import 'package:theatretime/provider/imagequality_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class Settings extends StatefulWidget {
-  const Settings({Key? key}) : super(key: key);
+  const Settings({super.key});
 
   @override
   State<Settings> createState() => _SettingsState();
@@ -36,12 +36,14 @@ class _SettingsState extends State<Settings> {
           },
         ),
       ),
-      body: Container(
+      // A Material (not a coloured Container) so the list tiles can paint
+      // their ink splashes; Flutter asserts on the Container in debug mode.
+      body: Material(
         color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
         child: Column(
           children: [
             SwitchListTile(
-              activeColor: const Color(0xFFECB718),
+              activeThumbColor: const Color(0xFFECB718),
               value: adultChange.isAdult,
               secondary: const Icon(
                 Icons.explicit,
@@ -55,7 +57,7 @@ class _SettingsState extends State<Settings> {
               },
             ),
             SwitchListTile(
-              activeColor: const Color(0xFFECB718),
+              activeThumbColor: const Color(0xFFECB718),
               value: themeChange.darktheme,
               secondary: const Icon(
                 Icons.dark_mode,

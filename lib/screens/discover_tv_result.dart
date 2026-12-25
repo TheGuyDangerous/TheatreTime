@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:TheatreTime/constants/app_constants.dart';
-import 'package:TheatreTime/screens/tv_detail.dart';
+import 'package:theatretime/constants/app_constants.dart';
+import 'package:theatretime/screens/tv_detail.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -15,8 +15,7 @@ import '../provider/imagequality_provider.dart';
 import 'common_widgets.dart';
 
 class DiscoverTVResult extends StatefulWidget {
-  const DiscoverTVResult({required this.api, required this.page, Key? key})
-      : super(key: key);
+  const DiscoverTVResult({required this.api, required this.page, super.key});
   final String api;
   final int page;
 
@@ -290,7 +289,7 @@ class _DiscoverTVResultState extends State<DiscoverTVResult> {
                             ))));
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Container(
       color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
       child: Center(
@@ -307,9 +306,9 @@ class _DiscoverTVResultState extends State<DiscoverTVResult> {
           TextButton(
               style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(const Color(0x0DF57C00)),
-                  maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      WidgetStateProperty.all(const Color(0x0DF57C00)),
+                  maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5.0),
                           side: const BorderSide(color: Color(0xFFECB718))))),

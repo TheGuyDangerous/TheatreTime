@@ -14,9 +14,9 @@ class CollectionDetailsWidget extends StatefulWidget {
   final BelongsToCollection? belongsToCollection;
 
   const CollectionDetailsWidget({
-    Key? key,
+    super.key,
     this.belongsToCollection,
-  }) : super(key: key);
+  });
   @override
   CollectionDetailsWidgetState createState() => CollectionDetailsWidgetState();
 }
@@ -25,10 +25,6 @@ class CollectionDetailsWidgetState extends State<CollectionDetailsWidget>
     with
         SingleTickerProviderStateMixin,
         AutomaticKeepAliveClientMixin<CollectionDetailsWidget> {
-  @override
-  void initState() {
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,9 +79,9 @@ class CollectionDetailsWidgetState extends State<CollectionDetailsWidget>
                               end: FractionalOffset.topCenter,
                               colors: [
                                 const Color(0xFFECB718),
-                                const Color(0xFFECB718).withOpacity(0.3),
-                                const Color(0xFFECB718).withOpacity(0.2),
-                                const Color(0xFFECB718).withOpacity(0.1),
+                                const Color(0xFFECB718).withValues(alpha: 0.3),
+                                const Color(0xFFECB718).withValues(alpha: 0.2),
+                                const Color(0xFFECB718).withValues(alpha: 0.1),
                               ],
                               stops: const [
                                 0.0,

@@ -1,5 +1,5 @@
 // ignore_for_file: avoid_unnecessary_containers
-import 'package:TheatreTime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -17,10 +17,10 @@ class CreatedByPersonDetailPage extends StatefulWidget {
   final String heroId;
 
   const CreatedByPersonDetailPage({
-    Key? key,
+    super.key,
     this.createdBy,
     required this.heroId,
-  }) : super(key: key);
+  });
   @override
   CreatedByPersonDetailPageState createState() =>
       CreatedByPersonDetailPageState();
@@ -90,9 +90,9 @@ class CreatedByPersonDetailPageState extends State<CreatedByPersonDetailPage>
                               end: FractionalOffset.topCenter,
                               colors: [
                                 const Color(0xFFECB718),
-                                const Color(0xFFECB718).withOpacity(0.3),
-                                const Color(0xFFECB718).withOpacity(0.2),
-                                const Color(0xFFECB718).withOpacity(0.1),
+                                const Color(0xFFECB718).withValues(alpha: 0.3),
+                                const Color(0xFFECB718).withValues(alpha: 0.2),
+                                const Color(0xFFECB718).withValues(alpha: 0.1),
                               ],
                               stops: const [
                                 0.0,

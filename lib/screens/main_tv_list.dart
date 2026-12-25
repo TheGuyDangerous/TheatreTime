@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:TheatreTime/models/tv.dart';
-import 'package:TheatreTime/screens/tv_detail.dart';
+import 'package:theatretime/models/tv.dart';
+import 'package:theatretime/screens/tv_detail.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -21,13 +21,13 @@ class MainTVList extends StatefulWidget {
   final bool isTrending;
   final String title;
   const MainTVList({
-    Key? key,
+    super.key,
     required this.api,
     required this.discoverType,
     required this.isTrending,
     required this.includeAdult,
     required this.title,
-  }) : super(key: key);
+  });
   @override
   MainTVListState createState() => MainTVListState();
 }
@@ -320,7 +320,7 @@ class MainTVListState extends State<MainTVList> {
     );
   }
 
-  Widget retryWidget(isDark) {
+  Widget retryWidget(bool isDark) {
     return Container(
       color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
       child: Center(
@@ -337,9 +337,9 @@ class MainTVListState extends State<MainTVList> {
           TextButton(
               style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(const Color(0x0DF57C00)),
-                  maximumSize: MaterialStateProperty.all(const Size(200, 60)),
-                  shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      WidgetStateProperty.all(const Color(0x0DF57C00)),
+                  maximumSize: WidgetStateProperty.all(const Size(200, 60)),
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(5.0),
                           side: const BorderSide(color: Color(0xFFECB718))))),

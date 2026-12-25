@@ -1,10 +1,10 @@
-import 'package:TheatreTime/main.dart';
+import 'package:theatretime/main.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LandingScreen extends StatefulWidget {
-  const LandingScreen({Key? key}) : super(key: key);
+  const LandingScreen({super.key});
 
   @override
   State<LandingScreen> createState() => _LandingScreenState();
@@ -119,7 +119,7 @@ class _LandingScreenState extends State<LandingScreen> {
                       child: ElevatedButton(
                           style: ButtonStyle(
                               backgroundColor:
-                                  MaterialStateProperty.all(Colors.white)),
+                                  WidgetStateProperty.all(Colors.white)),
                           onPressed: () async {
                             updateFirstRunData();
                             Navigator.pushReplacement(context,

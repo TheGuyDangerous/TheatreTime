@@ -1,7 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
-import 'package:TheatreTime/constants/app_constants.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
+import 'package:theatretime/constants/app_constants.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hls_parser/flutter_hls_parser.dart';
@@ -9,9 +9,9 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
-import 'package:web_scraper/web_scraper.dart';
 
 import '../constants/api_constants.dart';
+import '../utils/html_scraper.dart';
 import 'player.dart';
 
 class TVVideoLoader extends StatefulWidget {
@@ -21,13 +21,17 @@ class TVVideoLoader extends StatefulWidget {
       required this.seasonNumber,
       required this.videoTitle,
       required this.isDark,
-      Key? key})
-      : super(key: key);
+      this.scraper,
+      super.key});
   final String imdbID;
   final int seasonNumber;
   final int episodeNumber;
   final String videoTitle;
   final bool isDark;
+
+  /// Scraper for the 2embed player page. Tests pass one backed by a mock
+  /// HTTP client.
+  final HtmlScraper? scraper;
 
   @override
   State<TVVideoLoader> createState() => _TVVideoLoaderState();
@@ -36,7 +40,8 @@ class TVVideoLoader extends StatefulWidget {
 class _TVVideoLoaderState extends State<TVVideoLoader> {
   List<VideoQalityUrls>? videoUrls = [];
   late Uri completem3u8;
-  final webScraper = WebScraper(TWOEMBED_BASE_URL);
+  late final HtmlScraper webScraper =
+      widget.scraper ?? HtmlScraper(TWOEMBED_BASE_URL);
   List<Map<String, dynamic>>? videoSrc;
 
   @override
@@ -48,28 +53,31 @@ class _TVVideoLoaderState extends State<TVVideoLoader> {
   Future<void> parseHls([HlsMasterPlaylist? masterPlaylist]) async {
     if (await webScraper.loadWebPage(
         '/play/series.php?imdb=${widget.imdbID}&sea=${widget.seasonNumber}&epi=${widget.episodeNumber}')) {
-      setState(() {
-        videoSrc = webScraper.getElement('#player > source', ['src', 'type']);
-      });
+      videoSrc = webScraper.getElement('#player > source', ['src', 'type']);
+    }
+    if (!mounted) return;
+    if (videoSrc == null || videoSrc!.isEmpty) {
+      _videoNotFound();
+      return;
     }
     HlsPlaylist playlist;
     var dio = Dio();
-    completem3u8 = await dio
-        .getUri(
-          Uri.parse('https://2embed.biz/play/'
-              '${videoSrc![0]['attributes']['src']}'),
-        )
-        .then((value) => value.redirects[0].location);
+    try {
+      completem3u8 = await dio
+          .getUri(
+            Uri.parse('https://2embed.biz/play/'
+                '${videoSrc![0]['attributes']['src']}'),
+          )
+          .then((value) => value.redirects[0].location);
+    } catch (_) {
+      // No redirect (or a network error) means there is no stream to play.
+      if (mounted) _videoNotFound();
+      return;
+    }
+    if (!mounted) return;
     if (completem3u8.host.isEmpty) {
-      //   SnackBar(content: Text('The video couldn\'t be found on the server :('));
-      Navigator.pop(context);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(
-        'Couldn\'t find the video on the server :(',
-        style: TextStyle(
-            color: widget.isDark ? Colors.white : Colors.black,
-            fontFamily: 'PoppinsSB'),
-      )));
+      _videoNotFound();
+      return;
     }
     final data = await http.get(completem3u8).then((res) => res.body);
     final bodyLength =
@@ -107,6 +115,18 @@ class _TVVideoLoaderState extends State<TVVideoLoader> {
 
       return parseHls(playlist);
     } else if (playlist is HlsMediaPlaylist) {}
+  }
+
+  /// Leaves the loader and tells the user the video isn't available.
+  void _videoNotFound() {
+    Navigator.pop(context);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(
+      'Couldn\'t find the video on the server :(',
+      style: TextStyle(
+          color: widget.isDark ? Colors.white : Colors.black,
+          fontFamily: 'PoppinsSB'),
+    )));
   }
 
   @override

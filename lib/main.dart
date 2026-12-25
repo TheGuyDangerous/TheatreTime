@@ -1,11 +1,11 @@
 // ignore_for_file: avoid_unnecessary_containers
-import 'package:TheatreTime/constants/theme_data.dart';
-import 'package:TheatreTime/provider/darktheme_provider.dart';
-import 'package:TheatreTime/provider/default_home_provider.dart';
-import 'package:TheatreTime/provider/imagequality_provider.dart';
-import 'package:TheatreTime/provider/mixpanel_provider.dart';
-import 'package:TheatreTime/screens/discover.dart';
-import 'package:TheatreTime/screens/landing_screen.dart';
+import 'package:theatretime/constants/theme_data.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/default_home_provider.dart';
+import 'package:theatretime/provider/imagequality_provider.dart';
+import 'package:theatretime/provider/mixpanel_provider.dart';
+import 'package:theatretime/screens/discover.dart';
+import 'package:theatretime/screens/landing_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -51,8 +51,7 @@ class TheatreTime extends StatefulWidget {
       required this.adult,
       required this.home,
       required this.image,
-      Key? key})
-      : super(key: key);
+      super.key});
   final DarkthemeProvider theme;
   final MixpanelProvider mixpanel;
   final AdultmodeProvider adult;
@@ -63,12 +62,12 @@ class TheatreTime extends StatefulWidget {
   State<TheatreTime> createState() => _TheatreTimeState();
 }
 
-class _TheatreTimeState extends State<TheatreTime>
-    with ChangeNotifier, WidgetsBindingObserver {
+class _TheatreTimeState extends State<TheatreTime> {
   bool? isFirstLaunch;
 
   void firstTimeCheck() async {
     final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
     setState(() {
       if (prefs.getBool('isFirstRun') == null) {
         isFirstLaunch = true;
@@ -142,8 +141,8 @@ class _TheatreTimeState extends State<TheatreTime>
 
 class TheatreHomePage extends StatefulWidget {
   const TheatreHomePage({
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<TheatreHomePage> createState() => _TheatreHomePageState();
@@ -219,7 +218,7 @@ class _TheatreHomePageState extends State<TheatreHomePage>
             boxShadow: [
               BoxShadow(
                 blurRadius: 20,
-                color: Colors.black.withOpacity(.1),
+                color: Colors.black.withValues(alpha: .1),
               )
             ],
           ),
@@ -232,7 +231,7 @@ class _TheatreHomePageState extends State<TheatreHomePage>
                 hoverColor: Colors.grey[100]!,
                 gap: 8,
                 activeColor: isDark
-                    ? const Color(0xFFF7F7F7).withOpacity(0.5)
+                    ? const Color(0xFFF7F7F7).withValues(alpha: 0.5)
                     : const Color(0xFF202124),
                 iconSize: 24,
                 padding:
@@ -241,21 +240,22 @@ class _TheatreHomePageState extends State<TheatreHomePage>
                 tabBackgroundColor: Colors.transparent,
                 color:
                     isDark ? const Color(0xFFF7F7F7) : const Color(0xFF202124),
-                tabs: const [
+                tabs: [
+                  // GButton takes IconData; FontAwesome 11 keeps it in .data.
                   GButton(
-                    icon: FontAwesomeIcons.clapperboard,
+                    icon: FontAwesomeIcons.clapperboard.data,
                     text: 'Movies',
                   ),
                   GButton(
-                    icon: FontAwesomeIcons.tv,
+                    icon: FontAwesomeIcons.tv.data,
                     text: ' TV Shows',
                   ),
-                  GButton(
+                  const GButton(
                     icon: Icons.newspaper,
                     text: 'News',
                   ),
                   GButton(
-                    icon: FontAwesomeIcons.compass,
+                    icon: FontAwesomeIcons.compass.data,
                     text: 'Discover',
                   ),
                 ],

@@ -9,7 +9,7 @@ import '../models/filter_chip.dart';
 import 'discover_tv_result.dart';
 
 class DiscoverTVTab extends StatefulWidget {
-  const DiscoverTVTab({Key? key}) : super(key: key);
+  const DiscoverTVTab({super.key});
 
   @override
   State<DiscoverTVTab> createState() => _DiscoverTVTabState();
@@ -40,7 +40,7 @@ class _DiscoverTVTabState extends State<DiscoverTVTab> {
   final List<String> providersName = <String>[];
   final List<String> providersId = <String>[];
 
-  void setSliderValue(newValue) {
+  void setSliderValue(double newValue) {
     setState(() {
       tvTotalRatingSlider = newValue;
     });
@@ -238,10 +238,10 @@ class _DiscoverTVTabState extends State<DiscoverTVTab> {
               padding: const EdgeInsets.all(8.0),
               child: ElevatedButton(
                   style: ButtonStyle(
-                      minimumSize: MaterialStateProperty.all(
+                      minimumSize: WidgetStateProperty.all(
                           const Size(double.infinity, 50)),
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0xFFECB718))),
+                          WidgetStateProperty.all(const Color(0xFFECB718))),
                   onPressed: () {
                     joinGenreStrings();
                     joinProviderStrings();
@@ -262,7 +262,7 @@ class _DiscoverTVTabState extends State<DiscoverTVTab> {
                         padding: EdgeInsets.only(right: 8.0),
                         child: Text('Discover'),
                       ),
-                      Icon(FontAwesomeIcons.wandMagicSparkles)
+                      FaIcon(FontAwesomeIcons.wandMagicSparkles)
                     ],
                   )),
             )

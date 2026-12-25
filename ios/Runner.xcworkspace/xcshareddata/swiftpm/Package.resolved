@@ -1,0 +1,23 @@
+{
+  "pins" : [
+    {
+      "identity" : "mixpanel-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mixpanel/mixpanel-swift.git",
+      "state" : {
+        "revision" : "38e63de7d71a2b6787bbd190ef8fcc04d053f259",
+        "version" : "7.1.0"
+      }
+    },
+    {
+      "identity" : "mixpanel-swift-common",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mixpanel/mixpanel-swift-common.git",
+      "state" : {
+        "revision" : "62805701f548153218e5dfa5a1970dd7f211a2fa",
+        "version" : "2.1.0"
+      }
+    }
+  ],
+  "version" : 2
+}

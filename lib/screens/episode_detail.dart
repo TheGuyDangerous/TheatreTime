@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_unnecessary_containers, use_build_context_synchronously
 
-import 'package:TheatreTime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -25,13 +25,13 @@ class EpisodeDetailPage extends StatefulWidget {
   final bool? adult;
 
   const EpisodeDetailPage({
-    Key? key,
+    super.key,
     required this.episodeList,
     this.episodes,
     this.tvId,
     this.seriesName,
     required this.adult,
-  }) : super(key: key);
+  });
 
   @override
   EpisodeDetailPageState createState() => EpisodeDetailPageState();
@@ -112,9 +112,9 @@ class EpisodeDetailPageState extends State<EpisodeDetailPage>
                               end: FractionalOffset.topCenter,
                               colors: [
                                 const Color(0xFFECB718),
-                                const Color(0xFFECB718).withOpacity(0.3),
-                                const Color(0xFFECB718).withOpacity(0.2),
-                                const Color(0xFFECB718).withOpacity(0.1),
+                                const Color(0xFFECB718).withValues(alpha: 0.3),
+                                const Color(0xFFECB718).withValues(alpha: 0.2),
+                                const Color(0xFFECB718).withValues(alpha: 0.1),
                               ],
                               stops: const [
                                 0.0,
@@ -457,12 +457,12 @@ class EpisodeDetailPageState extends State<EpisodeDetailPage>
                                                   child: TextButton(
                                                     style: ButtonStyle(
                                                         maximumSize:
-                                                            MaterialStateProperty
+                                                            WidgetStateProperty
                                                                 .all(Size(
                                                                     buttonWidth!,
                                                                     50)),
                                                         backgroundColor:
-                                                            MaterialStateProperty
+                                                            WidgetStateProperty
                                                                 .all(const Color(
                                                                     0xFFECB718))),
                                                     onPressed: () async {

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
 
-import 'package:TheatreTime/provider/darktheme_provider.dart';
+import 'package:theatretime/provider/darktheme_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -17,8 +17,7 @@ class HeroPhotoView extends StatefulWidget {
       required this.currentIndex,
       required this.name,
       required this.heroId,
-      Key? key})
-      : super(key: key);
+      super.key});
   final ImageProvider imageProvider;
   final String heroId;
   final int currentIndex;
@@ -79,11 +78,10 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
   }
 
   @pragma('vm:entry-point')
-  static void downloadCallback(
-      String id, DownloadTaskStatus status, int progress) {
-    final SendPort send =
-        IsolateNameServer.lookupPortByName('downloader_send_port')!;
-    send.send([id, status, progress]);
+  static void downloadCallback(String id, int status, int progress) {
+    // The port is gone once the photo view has been closed.
+    IsolateNameServer.lookupPortByName('downloader_send_port')
+        ?.send([id, status, progress]);
   }
 
   @override
@@ -93,10 +91,8 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
     IsolateNameServer.registerPortWithName(
         _port.sendPort, 'downloader_send_port');
     _port.listen((dynamic data) {
-      String id = data[0];
-      DownloadTaskStatus status = data[1];
-      int progress = data[2];
-      setState(() {});
+      // flutter_downloader >= 1.10 sends the status as its raw int value.
+      if (mounted) setState(() {});
     });
 
     FlutterDownloader.registerCallback(downloadCallback);
@@ -105,6 +101,7 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
   @override
   void dispose() {
     IsolateNameServer.removePortNameMapping('downloader_send_port');
+    _port.close();
     super.dispose();
   }
 
@@ -170,10 +167,10 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
                         widget.heroId, '${widget.currentIndex + 1}', isDark);
                   },
                   style: ButtonStyle(
-                      minimumSize: MaterialStateProperty.all(
+                      minimumSize: WidgetStateProperty.all(
                           const Size(double.infinity, 50)),
                       backgroundColor:
-                          MaterialStateProperty.all(const Color(0xFFECB718))),
+                          WidgetStateProperty.all(const Color(0xFFECB718))),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: const [

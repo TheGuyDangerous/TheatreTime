@@ -1,4 +1,4 @@
-import 'package:TheatreTime/models/adultmode_preferences.dart';
+import 'package:theatretime/models/adultmode_preferences.dart';
 import 'package:flutter/cupertino.dart';
 
 class AdultmodeProvider with ChangeNotifier {
