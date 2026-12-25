@@ -2,7 +2,7 @@
     <!-- TMDB, the news pages and the stream embeds all need the network. -->
     <uses-permission android:name="android.permission.INTERNET"/>
    <application
-        android:label="theatretime"
+        android:label="TheatreTime"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
