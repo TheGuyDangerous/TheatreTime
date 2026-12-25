@@ -136,7 +136,7 @@ jobs:
         run: flutter pub get --enforce-lockfile
 
       - name: Build iOS app without signing
-        run: flutter build ios --release --no-codesign --build-number=${{ needs.version.outputs.number }}
+        run: flutter build ios --release --no-codesign --build-name=0.0.${{ needs.version.outputs.number }} --build-number=${{ needs.version.outputs.number }}
 
       - name: Package unsigned IPA
         run: |
@@ -212,7 +212,7 @@ jobs:
         run: flutter pub get --enforce-lockfile
 
       - name: Build split APKs
-        run: flutter build apk --release --split-per-abi --build-number=${{ needs.version.outputs.number }}
+        run: flutter build apk --release --split-per-abi --build-name=0.0.${{ needs.version.outputs.number }} --build-number=${{ needs.version.outputs.number }}
 
       - name: Download unsigned IPA
         uses: actions/download-artifact@v8
