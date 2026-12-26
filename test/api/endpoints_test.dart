@@ -2,7 +2,6 @@ import 'package:theatretime/api/endpoints.dart';
 import 'package:theatretime/constants/api_constants.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Replaces the API key so a failing expectation never prints it.
 String _redact(String url) => url.replaceAll(TMDB_API_KEY, '<key>');
 
 void main() {

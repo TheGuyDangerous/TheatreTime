@@ -1,13 +1,9 @@
 plugins {
     id "com.android.application"
     id "org.jetbrains.kotlin.android"
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
 }
 
-// Release signing: CI writes android/key.properties (and the keystore) from
-// repository secrets when they are configured. Without it, release builds
-// fall back to the debug key so `flutter run --release` keeps working.
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
@@ -30,8 +26,6 @@ android {
 
     defaultConfig {
         applicationId = "com.sannidhya.theatretime"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

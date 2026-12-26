@@ -153,7 +153,6 @@ class MovieDetails {
   List<ProductionCompanies>? productionCompanies;
   List<ProductionCountries>? productionCountries;
   List<SpokenLanguages>? spokenLanguages;
-  // BelongsToCollection? belongsToCollection;
 
   MovieDetails({
     this.runtime,
@@ -168,7 +167,6 @@ class MovieDetails {
     this.productionCountries,
     this.spokenLanguages,
     this.imdbId,
-    /*this.belongsToCollection*/
   });
   MovieDetails.fromJson(Map<String, dynamic> json) {
     runtime = json['runtime'];
@@ -179,7 +177,6 @@ class MovieDetails {
     imdbId = json['imdb_id'];
     isAdult = json['adult'];
     id = json['id'];
-    // belongsToCollection = json['belongs_to_collection'];
     originalTitle = json['original_title'];
     if (json['production_companies'] != null) {
       productionCompanies = [];

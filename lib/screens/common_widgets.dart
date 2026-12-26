@@ -29,8 +29,6 @@ class _DrawerWidgetState extends State<DrawerWidget> {
   Widget build(BuildContext context) {
     final isDark = Provider.of<DarkthemeProvider>(context).darktheme;
     return Drawer(
-      // A Material (not a coloured Container) so the list tile can paint its
-      // ink splash; Flutter asserts on the Container in debug mode.
       child: Material(
         color: isDark ? const Color(0xFF202124) : const Color(0xFFF7F7F7),
         child: Column(
@@ -503,11 +501,6 @@ Widget detailInfoTableItemShimmer(bool isDark) => Shimmer.fromColors(
     );
 
 Widget detailInfoTableShimmer(bool isDark) => DataTable(dataRowMinHeight: 40, dataRowMaxHeight: 40, columns: [
-      // const DataColumn(
-      //     label: Text(
-      //   'Original Title',
-      //   style: TextStyle(overflow: TextOverflow.ellipsis),
-      // )),
       DataColumn(label: detailInfoTableItemShimmer(isDark)),
       DataColumn(label: detailInfoTableItemShimmer(isDark)),
     ], rows: [
@@ -541,24 +534,14 @@ Widget detailInfoTableShimmer(bool isDark) => DataTable(dataRowMinHeight: 40, da
         DataCell(SizedBox(
                 height: 20,
                 width: 200,
-                child: detailInfoTableItemShimmer(isDark))
-            // movieDetails!.productionCompanies!.isEmpty
-            //     ? const Text('-')
-            //     : Text(
-            //         movieDetails!.productionCompanies![0].name!),
-            ),
+                child: detailInfoTableItemShimmer(isDark))),
       ]),
       DataRow(cells: [
         DataCell(detailInfoTableItemShimmer(isDark)),
         DataCell(SizedBox(
                 height: 20,
                 width: 200,
-                child: detailInfoTableItemShimmer(isDark))
-            // movieDetails!.productionCompanies!.isEmpty
-            //     ? const Text('-')
-            //     : Text(
-            //         movieDetails!.productionCountries![0].name!),
-            ),
+                child: detailInfoTableItemShimmer(isDark))),
       ]),
     ]);
 
@@ -677,8 +660,6 @@ Widget detailsRecommendationsAndSimilarShimmer(
                       child: Column(
                         children: [
                           Row(
-                            // crossAxisAlignment:
-                            //     CrossAxisAlignment.start,
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(right: 10.0),

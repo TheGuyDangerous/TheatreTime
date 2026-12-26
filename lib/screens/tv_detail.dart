@@ -344,7 +344,6 @@ class TVDetailPageState extends State<TVDetailPage>
                                       controller: tabController,
                                       children: [
                                         SingleChildScrollView(
-                                          //  physics: const BouncingScrollPhysics(),
                                           child: Container(
                                             decoration: BoxDecoration(
                                                 color: isDark

@@ -226,8 +226,6 @@ class MovieDetailPageState extends State<MovieDetailPage>
                                                                 .voteAverage!
                                                                 .toStringAsFixed(
                                                                     1),
-                                                            // style: widget.themeData
-                                                            //     .textTheme.bodyText1,
                                                           ),
                                                         ],
                                                       ),
@@ -329,7 +327,6 @@ class MovieDetailPageState extends State<MovieDetailPage>
                                       controller: tabController,
                                       children: [
                                         SingleChildScrollView(
-                                          // physics: const BouncingScrollPhysics(),
                                           child: Container(
                                             decoration: BoxDecoration(
                                                 color: isDark

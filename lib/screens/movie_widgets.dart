@@ -163,7 +163,6 @@ class DiscoverMoviesState extends State<DiscoverMovies>
         SizedBox(
           width: double.infinity,
           height: 350,
-          // height: deviceHeight * 0.417,
           child: moviesList == null
               ? discoverMoviesAndTVShimmer(isDark)
               : requestFailed == true
@@ -1466,8 +1465,7 @@ class MovieImagesState extends State<MovieImagesDisplay> {
                 padding: const EdgeInsets.all(8.0),
                 child: Text(
                   widget.title!,
-                  style:
-                      kTextHeaderStyle, /*style: widget.themeData!.textTheme.bodyText1*/
+                  style: kTextHeaderStyle,
                 ),
               ),
             ],
@@ -1797,8 +1795,7 @@ class MovieVideosState extends State<MovieVideosDisplay> {
                   children: <Widget>[
                     Text(
                       widget.title!,
-                      style:
-                          kTextHeaderStyle, /* style: widget.themeData!.textTheme.bodyText1*/
+                      style: kTextHeaderStyle,
                     ),
                   ],
                 ),
@@ -1810,8 +1807,7 @@ class MovieVideosState extends State<MovieVideosDisplay> {
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
                       widget.title!,
-                      style:
-                          kTextHeaderStyle, /*style: widget.themeData!.textTheme.bodyText1*/
+                      style: kTextHeaderStyle,
                     ),
                   ),
                 ],
@@ -2094,7 +2090,6 @@ class GenreDisplayState extends State<GenreDisplay>
                               label: Text(
                                 genreList![index].genreName!,
                                 style: const TextStyle(fontFamily: 'Poppins'),
-                                // style: widget.themeData.textTheme.bodyText1,
                               ),
                               backgroundColor: isDark
                                   ? const Color(0xFF2b2c30)
@@ -2270,12 +2265,7 @@ class MovieInfoTableState extends State<MovieInfoTable> {
                                     );
                                   },
                                 ),
-                        )
-                            // movieDetails!.productionCompanies!.isEmpty
-                            //     ? const Text('-')
-                            //     : Text(
-                            //         movieDetails!.productionCompanies![0].name!),
-                            ),
+                        )),
                       ]),
                       DataRow(cells: [
                         const DataCell(Text(
@@ -2302,12 +2292,7 @@ class MovieInfoTableState extends State<MovieInfoTable> {
                                     );
                                   },
                                 ),
-                        )
-                            // movieDetails!.productionCompanies!.isEmpty
-                            //     ? const Text('-')
-                            //     : Text(
-                            //         movieDetails!.productionCountries![0].name!),
-                            ),
+                        )),
                       ]),
                     ]),
             ),
@@ -2401,8 +2386,6 @@ class CastTabState extends State<CastTab>
                                 child: Column(
                                   children: [
                                     Row(
-                                      // crossAxisAlignment:
-                                      //     CrossAxisAlignment.start,
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -2635,8 +2618,6 @@ class CrewTabState extends State<CrewTab>
                                 child: Column(
                                   children: [
                                     Row(
-                                      // crossAxisAlignment:
-                                      //     CrossAxisAlignment.start,
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -2916,8 +2897,6 @@ class MovieRecommendationsTabState extends State<MovieRecommendationsTab>
                                       child: Column(
                                         children: [
                                           Row(
-                                            // crossAxisAlignment:
-                                            //     CrossAxisAlignment.start,
                                             children: [
                                               Padding(
                                                 padding: const EdgeInsets.only(
@@ -3224,8 +3203,6 @@ class SimilarMoviesTabState extends State<SimilarMoviesTab>
                                       child: Column(
                                         children: [
                                           Row(
-                                            // crossAxisAlignment:
-                                            //     CrossAxisAlignment.start,
                                             children: [
                                               Padding(
                                                 padding: const EdgeInsets.only(

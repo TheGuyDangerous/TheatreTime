@@ -241,7 +241,6 @@ class _TheatreHomePageState extends State<TheatreHomePage>
                 color:
                     isDark ? const Color(0xFFF7F7F7) : const Color(0xFF202124),
                 tabs: [
-                  // GButton takes IconData; FontAwesome 11 keeps it in .data.
                   GButton(
                     icon: FontAwesomeIcons.clapperboard.data,
                     text: 'Movies',

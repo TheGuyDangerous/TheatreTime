@@ -40,8 +40,6 @@ jobs:
     steps:
       - name: Pick the next release tag
         id: version
-        # Releases are numbered v0.0.N; continue after the highest existing tag.
-        # Runs on main are serialised by the workflow concurrency group.
         run: |
           last=$(git ls-remote --tags --refs "https://github.com/${GITHUB_REPOSITORY}.git" 'v0.0.*' \
             | sed -E 's#.*refs/tags/v0\.0\.##' \
@@ -187,9 +185,6 @@ jobs:
           cache: true
 
       - name: Configure release signing
-        # Optional: set ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
-        # ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD to sign with a stable key.
-        # Without them the APKs are signed with the runner's debug key.
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}

@@ -8,9 +8,6 @@ import flutter_downloader
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    // flutter_downloader runs its callback in a headless engine and calls this
-    // to register plugins there; without it the app crashes on the first
-    // FlutterDownloader.registerCallback.
     FlutterDownloaderPlugin.setPluginRegistrantCallback(registerDownloaderPlugins)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

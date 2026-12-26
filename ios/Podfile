@@ -1,7 +1,5 @@
-# Keep in sync with IPHONEOS_DEPLOYMENT_TARGET in Runner.xcodeproj.
 platform :ios, '15.0'
 
-# CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
 project 'Runner', {
@@ -36,8 +34,6 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
-    # Some pods still declare iOS 9-12, which current Xcode no longer builds
-    # for. Raise every pod to the app's deployment target.
     target.build_configurations.each do |config|
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
     end

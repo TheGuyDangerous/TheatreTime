@@ -1812,9 +1812,7 @@ class TVSeasonImagesDisplayState extends State<TVSeasonImagesDisplay> {
                 child: Row(
                   children: <Widget>[
                     Text(widget.title!,
-                        style:
-                            kTextHeaderStyle /* style: widget.themeData!.textTheme.bodyText1*/
-                        ),
+                        style: kTextHeaderStyle),
                   ],
                 ),
               )
@@ -1824,9 +1822,7 @@ class TVSeasonImagesDisplayState extends State<TVSeasonImagesDisplay> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(widget.title!,
-                        style:
-                            kTextHeaderStyle /*style: widget.themeData!.textTheme.bodyText1*/
-                        ),
+                        style: kTextHeaderStyle),
                   ),
                 ],
               ),
@@ -1963,9 +1959,7 @@ class TVEpisodeImagesDisplayState extends State<TVEpisodeImagesDisplay> {
                 child: Row(
                   children: <Widget>[
                     Text(widget.title!,
-                        style:
-                            kTextHeaderStyle /* style: widget.themeData!.textTheme.bodyText1*/
-                        ),
+                        style: kTextHeaderStyle),
                   ],
                 ),
               )
@@ -1975,9 +1969,7 @@ class TVEpisodeImagesDisplayState extends State<TVEpisodeImagesDisplay> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(widget.title!,
-                        style:
-                            kTextHeaderStyle /*style: widget.themeData!.textTheme.bodyText1*/
-                        ),
+                        style: kTextHeaderStyle),
                   ),
                 ],
               ),
@@ -2113,9 +2105,7 @@ class TVVideosDisplayState extends State<TVVideosDisplay> {
                 child: Row(
                   children: <Widget>[
                     Text(widget.title!,
-                        style:
-                            kTextHeaderStyle /* style: widget.themeData!.textTheme.bodyText1*/
-                        ),
+                        style: kTextHeaderStyle),
                   ],
                 ),
               )
@@ -2125,9 +2115,7 @@ class TVVideosDisplayState extends State<TVVideosDisplay> {
                   Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Text(widget.title!,
-                        style:
-                            kTextHeaderStyle /*style: widget.themeData!.textTheme.bodyText1*/
-                        ),
+                        style: kTextHeaderStyle),
                   ),
                 ],
               ),
@@ -2346,8 +2334,6 @@ class TVCastTabState extends State<TVCastTab>
                                 child: Column(
                                   children: [
                                     Row(
-                                      // crossAxisAlignment:
-                                      //     CrossAxisAlignment.start,
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -2601,8 +2587,6 @@ class TVSeasonsTabState extends State<TVSeasonsTab>
                                       child: Column(
                                         children: [
                                           Row(
-                                            // crossAxisAlignment:
-                                            //     CrossAxisAlignment.start,
                                             children: [
                                               Padding(
                                                 padding: const EdgeInsets.only(
@@ -2846,8 +2830,6 @@ class TVCrewTabState extends State<TVCrewTab>
                                 child: Column(
                                   children: [
                                     Row(
-                                      // crossAxisAlignment:
-                                      //     CrossAxisAlignment.start,
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -3130,8 +3112,6 @@ class TVRecommendationsTabState extends State<TVRecommendationsTab>
                                       child: Column(
                                         children: [
                                           Row(
-                                            // crossAxisAlignment:
-                                            //     CrossAxisAlignment.start,
                                             children: [
                                               Padding(
                                                 padding: const EdgeInsets.only(
@@ -3437,8 +3417,6 @@ class SimilarTVTabState extends State<SimilarTVTab>
                                       child: Column(
                                         children: [
                                           Row(
-                                            // crossAxisAlignment:
-                                            //     CrossAxisAlignment.start,
                                             children: [
                                               Padding(
                                                 padding: const EdgeInsets.only(
@@ -3675,7 +3653,6 @@ class TVGenreDisplayState extends State<TVGenreDisplay>
                               label: Text(
                                 genres![index].genreName!,
                                 style: const TextStyle(fontFamily: 'Poppins'),
-                                // style: widget.themeData.textTheme.bodyText1,
                               ),
                               backgroundColor: isDark
                                   ? const Color(0xFF2b2c30)
@@ -5807,8 +5784,6 @@ class TVEpisodeCastTabState extends State<TVEpisodeCastTab>
                                 child: Column(
                                   children: [
                                     Row(
-                                      // crossAxisAlignment:
-                                      //     CrossAxisAlignment.start,
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -5893,19 +5868,6 @@ class TVEpisodeCastTabState extends State<TVEpisodeCastTab>
                                                 'As : '
                                                 '${credits!.cast![index].character!.isEmpty ? 'N/A' : credits!.cast![index].character!}',
                                               ),
-                                              // Text(
-                                              //   credits!.cast![index].roles![0]
-                                              //               .episodeCount! ==
-                                              //           1
-                                              //       ? credits!.cast![index]
-                                              //               .roles![0].episodeCount!
-                                              //               .toString() +
-                                              //           ' episode'
-                                              //       : credits!.cast![index]
-                                              //               .roles![0].episodeCount!
-                                              //               .toString() +
-                                              //           ' episodes',
-                                              // ),
                                             ],
                                           ),
                                         )
@@ -6056,8 +6018,6 @@ class TVEpisodeGuestStarsTabState extends State<TVEpisodeGuestStarsTab>
                                 child: Column(
                                   children: [
                                     Row(
-                                      // crossAxisAlignment:
-                                      //     CrossAxisAlignment.start,
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -6145,19 +6105,6 @@ class TVEpisodeGuestStarsTabState extends State<TVEpisodeGuestStarsTab>
                                                 'As : '
                                                 '${credits!.episodeGuestStars![index].character!.isEmpty ? 'N/A' : credits!.episodeGuestStars![index].character!}',
                                               ),
-                                              // Text(
-                                              //   credits!.cast![index].roles![0]
-                                              //               .episodeCount! ==
-                                              //           1
-                                              //       ? credits!.cast![index]
-                                              //               .roles![0].episodeCount!
-                                              //               .toString() +
-                                              //           ' episode'
-                                              //       : credits!.cast![index]
-                                              //               .roles![0].episodeCount!
-                                              //               .toString() +
-                                              //           ' episodes',
-                                              // ),
                                             ],
                                           ),
                                         )

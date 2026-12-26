@@ -159,8 +159,6 @@ class CrewDetailPageState extends State<CrewDetailPage>
                                       Text(
                                         '${widget.crew!.name}',
                                         style: const TextStyle(fontSize: 25),
-                                        // style: widget
-                                        //     .themeData.textTheme.headline5,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                       ),

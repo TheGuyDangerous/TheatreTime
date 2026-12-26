@@ -277,8 +277,6 @@ class EpisodeDetailPageState extends State<EpisodeDetailPage>
                                                                   .voteAverage!
                                                                   .toStringAsFixed(
                                                                       1),
-                                                              // style: widget.themeData
-                                                              //     .textTheme.bodyText1,
                                                             ),
                                                           ],
                                                         ),

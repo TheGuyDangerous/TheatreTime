@@ -160,8 +160,6 @@ class SearchedPersonDetailPageState extends State<SearchedPersonDetailPage>
                                       Text(
                                         '${widget.person!.name}',
                                         style: const TextStyle(fontSize: 25),
-                                        // style: widget
-                                        //     .themeData.textTheme.headline5,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -219,11 +217,6 @@ class SearchedPersonDetailPageState extends State<SearchedPersonDetailPage>
                                       physics: const PageScrollPhysics(),
                                       controller: tabController,
                                       children: [
-                                        // PersonAboutWidget(
-                                        //   api: Endpoints.getPersonDetails(
-                                        //     widget.cast.id!,
-                                        //   ),
-                                        // ),
                                         SingleChildScrollView(
                                           child: Container(
                                             color: isDark

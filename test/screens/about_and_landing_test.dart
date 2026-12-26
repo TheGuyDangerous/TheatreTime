@@ -45,7 +45,6 @@ void main() {
         for (var i = 0; i < 5; i++) {
           await tester.pump(const Duration(milliseconds: 500));
         }
-        // Let the home lists' 11 second fallback timers fire.
         await tester.pump(const Duration(seconds: 12));
       }, FakeBackend().client);
 

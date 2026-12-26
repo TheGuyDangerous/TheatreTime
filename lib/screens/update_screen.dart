@@ -115,8 +115,6 @@ class _UpdateScreenState extends State<UpdateScreen> {
                                 });
                               },
                               onOpen: (url) async {
-                                // OpenFile.open(
-                                //     "$savedDir/${downloadManager.getFileNameFromUrl(url)}");
                                 var fileName =
                                     "$savedDir/${downloadManager.getFileNameFromUrl(url)}";
                                 var file = File(fileName);
@@ -219,7 +217,7 @@ class _ListItemState extends State<ListItem> {
                   ],
                 )),
               ],
-            ), // if (widget.item.isDownloadingOrPaused)
+            ),
             if (widget.downloadTask != null &&
                 !widget.downloadTask!.status.value.isCompleted)
               ValueListenableBuilder(

@@ -12,18 +12,8 @@ import '/models/tv.dart';
 import '/models/videos.dart';
 import '/models/watch_providers.dart';
 
-/// How long a TMDB (or update check) request may take.
 const Duration requestTimeout = Duration(seconds: 10);
 
-/// GETs [api] and decodes its JSON body.
-///
-/// The body is decoded whatever the status code, because TMDB answers errors
-/// with a JSON body that the models parse into empty values. A timeout or a
-/// network error becomes a 408 with a non-JSON body, so it surfaces as a
-/// [FormatException], exactly as it did before these helpers were shared.
-///
-/// Requests go through the top-level `http.get`, so tests can swap the client
-/// with `http.runWithClient`.
 Future<Map<String, dynamic>> _getJson(String api) async {
   final res = await http
       .get(Uri.parse(api))

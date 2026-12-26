@@ -83,7 +83,6 @@ class _DiscoverPageState extends State<DiscoverPage>
             ],
             indicatorColor: isDark ? Colors.white : Colors.black,
             indicatorWeight: 3,
-            //isScrollable: true,
             labelStyle: const TextStyle(
               fontFamily: 'PoppinsSB',
               color: Colors.black,
