@@ -112,7 +112,6 @@ class _NewsPageState extends State<NewsPage>
             ],
             indicatorColor: isDark ? Colors.white : Colors.black,
             indicatorWeight: 3,
-            //isScrollable: true,
             labelStyle: const TextStyle(
               fontFamily: 'PoppinsSB',
               color: Colors.black,
@@ -128,7 +127,6 @@ class _NewsPageState extends State<NewsPage>
         Expanded(
           child: IndexedStack(
             index: selectedIndex,
-            // controller: tabController,
             children: const [
               NewsView(
                 newsType: '/news/movie',
@@ -142,9 +140,6 @@ class _NewsPageState extends State<NewsPage>
         )
       ],
     );
-    // return Container(
-    //   child: Text('data'),
-    // );
   }
 
   @override
@@ -159,8 +154,6 @@ class NewsView extends StatefulWidget {
   });
   final String newsType;
 
-  /// Scraper used to load the IMDb news page. Defaults to one for imdb.com;
-  /// tests pass one backed by a mock HTTP client.
   final HtmlScraper? scraper;
 
   @override
@@ -185,8 +178,6 @@ class _NewsViewState extends State<NewsView>
     final loaded = await webScraper.loadWebPage(widget.newsType);
     if (!mounted) return;
     setState(() {
-      // A failed load leaves the lists empty so the "no news" message shows
-      // instead of an endless spinner.
       articleNames = loaded
           ? webScraper.getElement(
               'h2.news-article__title > a.tracked-offsite-link', ['href'])
@@ -210,8 +201,6 @@ class _NewsViewState extends State<NewsView>
         child: CircularProgressIndicator(),
       );
     }
-    // The three lists come from separate selectors, so only show the rows
-    // that have a title, an image and a source.
     final itemCount = [
       articleNames!.length,
       atricleImage!.length,

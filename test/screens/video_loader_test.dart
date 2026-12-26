@@ -10,8 +10,6 @@ import 'package:provider/provider.dart';
 
 const _notFound = 'Couldn\'t find the video on the server :(';
 
-/// A home screen with a button that opens [loader], like the stream
-/// select screens do.
 Widget _launcher(Widget loader) => ChangeNotifierProvider(
       create: (_) => DarkthemeProvider(),
       child: MaterialApp(
@@ -27,7 +25,6 @@ Widget _launcher(Widget loader) => ChangeNotifierProvider(
       ),
     );
 
-/// Opens the loader and lets the scrape, the pop and the snack bar run.
 Future<void> _openLoader(WidgetTester tester, Widget loader) async {
   await tester.pumpWidget(_launcher(loader));
   await tester.tap(find.text('Watch'));

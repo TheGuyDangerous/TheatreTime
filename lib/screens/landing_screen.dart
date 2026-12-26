@@ -34,7 +34,6 @@ class _LandingScreenState extends State<LandingScreen> {
           ),
           child: Container(
             decoration: const BoxDecoration(
-              // color: Colors.black.withOpacity(0.5),
               gradient: LinearGradient(
                 colors: [Color(0xff000000), Colors.transparent],
                 begin: Alignment.bottomCenter,

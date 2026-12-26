@@ -95,8 +95,6 @@ class AboutPage extends StatelessWidget {
                       child: Wrap(
                         spacing: 10,
                         runSpacing: 10,
-                        // FontAwesome 11 wraps its glyphs in FaIconData;
-                        // SocialIconContainer takes the plain IconData.
                         children: [
                           SocialIconContainer(
                             platformIcon: FontAwesomeIcons.twitter.data,

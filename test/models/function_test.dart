@@ -10,12 +10,10 @@ import 'package:http/testing.dart';
 
 const _url = 'https://api.themoviedb.org/3/movie/popular?page=1';
 
-/// Runs [body] with every top-level `http` call answered by [handler].
 Future<T> _withServer<T>(
         Future<T> Function() body, MockClientHandler handler) =>
     http.runWithClient(body, () => MockClient(handler));
 
-/// Answers every request with [json] and records the requested URLs.
 MockClientHandler _json(Object json, {List<Uri>? log, int status = 200}) =>
     (request) async {
       log?.add(request.url);

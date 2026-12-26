@@ -25,8 +25,6 @@ class MovieVideoLoader extends StatefulWidget {
   final String videoTitle;
   final bool isDark;
 
-  /// Scraper for the 2embed player page. Tests pass one backed by a mock
-  /// HTTP client.
   final HtmlScraper? scraper;
 
   @override
@@ -65,7 +63,6 @@ class _MovieVideoLoaderState extends State<MovieVideoLoader> {
           )
           .then((value) => value.redirects[0].location);
     } catch (_) {
-      // No redirect (or a network error) means there is no stream to play.
       if (mounted) _videoNotFound();
       return;
     }
@@ -89,7 +86,6 @@ class _MovieVideoLoaderState extends State<MovieVideoLoader> {
     playlist = await HlsPlaylistParser.create(masterPlaylist: masterPlaylist)
         .parseString(completem3u8, data);
     if (playlist is HlsMasterPlaylist) {
-      // master m3u8 file
       playlist.variants
         ..sort((a, b) => b.format.bitrate! - a.format.bitrate!)
         ..forEach((v) {
@@ -112,7 +108,6 @@ class _MovieVideoLoaderState extends State<MovieVideoLoader> {
     } else if (playlist is HlsMediaPlaylist) {}
   }
 
-  /// Leaves the loader and tells the user the video isn't available.
   void _videoNotFound() {
     Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(

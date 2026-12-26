@@ -87,23 +87,20 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
 
   void _download(String url, String currentIndex, bool isDark) async {
     final status = await Permission.storage.request();
-    // final status2 = await Permission.accessMediaLocation.request();
 
     if (status.isGranted) {
       await createFolder('Cinemax', 'Backdrops', 'Posters', 'Stills');
       await FlutterDownloader.enqueue(
         url: url,
         fileName: '${widget.name}_${widget.imageType}_$currentIndex.jpg',
-        headers: {}, // optional: header send with url (auth token etc)
+        headers: {},
         savedDir: widget.imageType == 'backdrop'
             ? '/storage/emulated/0/Cinemax/Backdrops/'
             : widget.imageType == 'poster'
                 ? '/storage/emulated/0/Cinemax/Posters/'
                 : '/storage/emulated/0/Cinemax/Stills/',
-        showNotification:
-            true, // show download progress in status bar (for Android)
-        openFileFromNotification:
-            true, // click on notification to open downloaded file (for Android)
+        showNotification: true,
+        openFileFromNotification: true,
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -122,7 +119,6 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
 
   @pragma('vm:entry-point')
   static void downloadCallback(String id, int status, int progress) {
-    // The port is gone once the photo view has been closed.
     IsolateNameServer.lookupPortByName('downloader_send_port')
         ?.send([id, status, progress]);
   }
@@ -132,7 +128,6 @@ class _HeroPhotoViewState extends State<HeroPhotoView> {
     IsolateNameServer.registerPortWithName(
         _port.sendPort, 'downloader_send_port');
     _port.listen((dynamic data) {
-      // flutter_downloader >= 1.10 sends the status as its raw int value.
       if (mounted) setState(() {});
     });
 

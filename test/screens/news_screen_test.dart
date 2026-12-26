@@ -58,7 +58,6 @@ void main() {
 
       await tester.pumpWidget(_host(scraper));
       await tester.pumpAndSettle();
-      // Rebuild a few more times; the old build() fetched again every time.
       for (var i = 0; i < 3; i++) {
         await tester.pumpWidget(_host(scraper));
         await tester.pump(const Duration(seconds: 1));
@@ -82,8 +81,6 @@ void main() {
 
     testWidgets('skips rows that are missing an image or a source',
         (tester) async {
-      // Two headlines but only one image: the old code indexed past the end
-      // of the image list.
       final scraper = HtmlScraper('https://imdb.com',
           client: MockClient((_) async => http.Response('''
 <html><body>

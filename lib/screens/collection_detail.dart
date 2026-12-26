@@ -196,7 +196,6 @@ class CollectionDetailsWidgetState extends State<CollectionDetailsWidget>
                                                       .belongsToCollection!
                                                       .id!),
                                             ),
-                                            // child: CollectionOverviewWidget(),
                                           ),
                                           PartsList(
                                             title: 'Movies',

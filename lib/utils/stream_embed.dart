@@ -1,9 +1,5 @@
 import 'dart:convert';
 
-/// Builds the HTML page that hosts a streaming provider's embed player.
-///
-/// The page is loaded into an `InAppWebView` as a `data:` URI, so the embed
-/// runs inside an iframe that fills the whole web view.
 String buildEmbedHtml(String streamUrl) {
   final src = const HtmlEscape(HtmlEscapeMode.attribute).convert(streamUrl);
   return '''
@@ -25,6 +21,5 @@ allowfullscreen>
 ''';
 }
 
-/// The `data:` URI that the stream web views load.
 Uri embedDataUri(String streamUrl) =>
     Uri.dataFromString(buildEmbedHtml(streamUrl), mimeType: 'text/html');

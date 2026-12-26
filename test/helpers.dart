@@ -12,11 +12,8 @@ import 'package:http/testing.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 import 'package:provider/provider.dart';
 
-/// The app-wide providers that screens read, with in-memory defaults.
 class TestProviders {
   TestProviders({bool darkTheme = false}) {
-    // Mixpanel.init talks to the platform; a bare instance is enough for
-    // screens that only read the provider.
     mixpanel.mixpanel = Mixpanel('test-token');
     theme.darktheme = darkTheme;
   }
@@ -27,8 +24,6 @@ class TestProviders {
   final mixpanel = MixpanelProvider();
   final home = DeafultHomeProvider();
 
-  /// Wraps [child] in the providers and a themed [MaterialApp], the way
-  /// `TheatreTime` does.
   Widget wrap(Widget child) => MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: adult),
@@ -46,8 +41,6 @@ class TestProviders {
       );
 }
 
-/// A fake TMDB / IMDb backend: every TMDB call gets an empty page of
-/// results, every other host an empty HTML page. Records what was asked.
 class FakeBackend {
   final requests = <Uri>[];
 

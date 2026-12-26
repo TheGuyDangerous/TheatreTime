@@ -99,9 +99,6 @@ class TVStreamState extends State<TVStream> {
                     "about"
                   ].contains(uri.scheme)) {
                     if (await canLaunchUrl(Uri.parse(url))) {
-                      // Launch the App
-
-                      // and cancel the request
                       return NavigationActionPolicy.CANCEL;
                     } else {
                       return NavigationActionPolicy.CANCEL;

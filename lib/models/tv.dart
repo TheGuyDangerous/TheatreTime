@@ -75,7 +75,6 @@ class TV {
     backdropPath = json['backdrop_path'];
     overview = json['overview'];
     firstAirDate = json['first_air_date'];
-    // originCountry = json['origin_country'];
   }
 
   Map<String, dynamic> toJson() {
@@ -93,7 +92,6 @@ class TV {
     data['backdrop_path'] = backdropPath;
     data['overview'] = overview;
     data['first_air_date'] = firstAirDate;
-    // data['origin_country'] = originCountry;
     return data;
   }
 }
